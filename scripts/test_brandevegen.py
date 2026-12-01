@@ -75,6 +75,30 @@ def main():
     w_hits, _, p_hits, s_hits = bl.find_banned_terms(readme_text)
     check("README.md has zero banned AI words/phrases/shapes", not (w_hits or p_hits or s_hits), f"w={w_hits}, p={p_hits}, s={s_hits}")
 
+    # Follow-up linter
+    good_fu = "Hey Sam, sent a note Tuesday about your 14 day invoice lag. Still happy to audit one invoice flow for free. Reply with yes and I will send it."
+    rc, out, _ = run_cli(["followup", "-"], good_fu)
+    check("followup passes a short clean reply", rc == 0 and out.get("status") == "PASS", out)
+    rc, out, _ = run_cli(["followup", "-"], "word " * 80)
+    check("followup fails when not shorter than Email 1", rc == 1, out)
+    rc, out, _ = run_cli(["followup", "-", "--final"], good_fu)
+    check("followup --final requires referral line", rc == 1 and any("referral" in i for i in out.get("issues", [])), out)
+    rc, out, _ = run_cli(["followup", "-", "--final"], "Hey Sam, is there anyone better at Northgate to reach out to about this?")
+    check("followup --final passes with referral line", rc == 0, out)
+
+    # State validator robustness
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
+        bad = json.loads((ROOT / "memory" / "state.json").read_text(encoding="utf-8"))
+        bad["deliverability"]["bounce_rate_pct"] = "2%"
+        json.dump(bad, tf)
+    rc, out, _ = run_cli(["state", tf.name])
+    check("state validator reports non-numeric bounce rate instead of crashing", rc == 1 and any("number" in i for i in out.get("issues", [])), out)
+    os.unlink(tf.name)
+
+    # Email structural warnings
+    rc, out, _ = run_cli(["email", "-"], "Subject: Invoice lag\n\nHey Sam, do invoices at Northgate take 14 days to clear?\n\nBest,\nAlex")
+    check("email warns on missing ask, signature domain and opt-out", any("ask" in w for w in out.get("warnings", [])) and any("opt-out" in w for w in out.get("warnings", [])), out)
+
     # 5. Clean state.json passes validator
     rc, out, _ = run_cli(["state", str(ROOT / "memory" / "state.json")])
     check("memory/state.json passes state schema validator", rc == 0 and out.get("schema_version") == "1.3a", out)

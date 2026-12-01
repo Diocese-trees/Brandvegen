@@ -22,7 +22,7 @@ Start at **Day 1** by logging real facts and starting domain warmup early so you
 1. **Days 1 to 7: Discover**
    List your real skills, finished work, and gaps. Start domain warmup and list checks early.
 2. **Days 8 to 14: Define**
-   Pick one target group, write your positioning, and tie every claim to real proof. Align your LinkedIn profile with what you will talk about.
+   Pick one target group, write your positioning, and tie every claim to real proof. Make your LinkedIn profile match what you will talk about.
 3. **Days 15 to 21: Develop**
    Update your resume, portfolio, or service page so every piece matches.
 4. **Days 22 to 30: Deploy**
@@ -55,6 +55,18 @@ Pick the tool you use.
 3. Paste `AGENTS.md` or `SKILL.md` at the start of the chat, along with `memory/MEMORY_TEMPLATE.md` when you want to save or load progress.
 4. Use the offline Python scripts in `scripts/` (`scripts/brandevegen_lint.py` and `scripts/test_brandevegen.py`) in your terminal to check drafts and run tests.
 
+## Checking your drafts
+
+Run the offline linter before you send anything:
+
+```
+python scripts/brandevegen_lint.py email draft.txt
+python scripts/brandevegen_lint.py followup reply.txt
+python scripts/test_brandevegen.py
+```
+
+More detail: `docs/ARCHITECTURE.md`. Release notes: `CHANGELOG.md`.
+
 ## Core rules
 
 - **Real facts only.** Never invent numbers, client wins, quotes, or fake urgency.
@@ -67,6 +79,7 @@ Pick the tool you use.
 ```
 brandevegen/
 ├── README.md
+├── CHANGELOG.md
 ├── SKILL.md
 ├── AGENTS.md
 ├── COMMANDS.md
