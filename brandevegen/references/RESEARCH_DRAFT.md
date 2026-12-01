@@ -73,8 +73,8 @@ Adding a fourth playbook (`The Advegen Method v2.4 - Content Execution Playbook`
 ## 5. v1.2 Universalization & QoL Upgrades
 
 - **Model-Agnostic Architecture:** Decoupled all workflows from Claude-only or ChatGPT-only instructions via `AGENTS.md` and `adapters/UNIVERSAL_SETUP.md`.
-- **Quick Commands & Action Buttons:** Added `COMMANDS.md` and universal `[1]`-`[4]` next-action strips to cut typing friction on any chat or CLI interface.
-- **Portable Memory:** Added `memory/MEMORY_TEMPLATE.md` and `memory/state.json` (`/save`, `/load`) so users can switch chats or LLMs mid-sprint without repeating Gate 0.
+- **Quick Commands & Action Buttons:** Added `references/COMMANDS.md` and universal `[1]`-`[4]` next-action strips to cut typing friction on any chat or CLI interface.
+- **Portable Memory:** Added `assets/MEMORY_TEMPLATE.md` and `assets/state.json` (`/save`, `/load`) so users can switch chats or LLMs mid-sprint without repeating Gate 0.
 - **Deterministic Offline Linter:** Added `scripts/brandevegen_lint.py` to enforce exact word counts, character limits, and banned-word scans without LLM guesswork.
 
 ---

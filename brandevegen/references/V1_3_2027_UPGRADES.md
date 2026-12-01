@@ -14,7 +14,7 @@ LinkedIn's `360Brew` feed and profile relevance AI builds an expertise summary f
 - [ ] **Work history & role descriptions:** Zero empty role descriptions; every recent role includes concrete deliverables and niche keywords.
 - [ ] **Skills section:** Top pinned skills match your positioning pillars (remove unrelated legacy skills).
 - [ ] **Location / Country:** Matches your target market context cleanly.
-- [ ] **Deterministic check:** Store `profile.niche_keywords` in `memory/state.json` and run `python scripts/brandevegen_lint.py coherence post.txt memory/state.json` before publishing.
+- [ ] **Deterministic check:** Store `profile.niche_keywords` in `assets/state.json` and run `python scripts/brandevegen_lint.py coherence post.txt assets/state.json` before publishing.
 
 ---
 
@@ -31,7 +31,7 @@ Purely cryptic curiosity hooks ("Do you know this 6'5 giant?") can confuse Stage
 LinkedIn penalizes engagement pods, recurring bursts from the same commenters, and generic one-line replies. Unconnected distribution requires at least one genuine interaction from outside your existing connections.
 
 ### Upgraded 60-Minute Engagement Rules
-1. **Strict DM rotation:** Never message the same 3 contacts on consecutive posts. Track `recent_dm_contacts` in `memory/state.json` and enforce a minimum 3-post cooldown before messaging the same person again.
+1. **Strict DM rotation:** Never message the same 3 contacts on consecutive posts. Track `recent_dm_contacts` in `assets/state.json` and enforce a minimum 3-post cooldown before messaging the same person again.
 2. **Niche micro-creator targeting:** Build a rotating list of 100 to 200 niche micro-creators (posts averaging 10 to 30 comments) and leave substantive, multi-sentence comments on 10 relevant posts per publishing window.
 3. **Out-of-network spark:** At least 3 of your 10 comments must be on 2nd-degree or non-connected niche peers so your profile earns out-of-network visits and replies.
 4. **Zero bot policy:** Automated or AI-generated comment bots are strictly prohibited.
@@ -131,5 +131,5 @@ Activates the moment a prospect or hiring manager replies `"yes"`.
 Adds 3 new subcommands and 2 upgraded email checks while keeping all v1.2 subcommands 100% backward compatible:
 - `email`: Preserves all v1.2 checks + adds `<15w` first-sentence check and first-150-char value-density preview.
 - `carousel`: Audits slide count (8-12), cover (15-25w), interior slides (40-55w), closing slide (20-30w), plus banned AI words.
-- `coherence`: Audits a LinkedIn post draft against `profile.niche_keywords` in `memory/state.json` for `360Brew` semantic alignment.
+- `coherence`: Audits a LinkedIn post draft against `profile.niche_keywords` in `assets/state.json` for `360Brew` semantic alignment.
 - `ai-summary`: Extracts the first 150 chars of an email and flags vague/delayed openings that fail Gmail Gemini / Outlook Copilot compression.

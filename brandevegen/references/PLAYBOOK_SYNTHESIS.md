@@ -156,7 +156,7 @@ Unified operational rules, workflows, and scoring formulas synthesizing all four
 
 ## 5. v1.3 2027 Extensions & Module 5: The Close (Additive Reference)
 
-All rules in Sections 1 to 4 above remain unchanged. Apply these v1.3 additions (full detail in `docs/V1_3_2027_UPGRADES.md`):
+All rules in Sections 1 to 4 above remain unchanged. Apply these v1.3 additions (full detail in `references/V1_3_2027_UPGRADES.md`):
 
 - **Day-1 Deliverability Ignition (`/deliverability`):** Start secondary domain warmup on Day 1 (2-4 weeks, 20-40 sends/inbox/day), verify SPF (<10 lookups), 2048-bit DKIM, DMARC, M365 60-day cap awareness, verified lists (<2% bounce), spam ceiling (<0.3%, target <0.1%), provider matching, and zero open tracking.
 - **LinkedIn 2027 Controls (`/coherence`):** Pass Profile Coherence Audit before Post #1; apply 0.5-Second + Plain-Topic Hook Test; enforce 3-post DM rotation cooldown and out-of-network commenting (zero pods/bots); add **Check 12 (POV Swap Test + 1 firsthand detail)** to the 11-point scorecard.

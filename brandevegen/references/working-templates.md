@@ -149,7 +149,7 @@ Hey [FirstName], is there anyone better at [Company] to reach out to about this?
 | **Destination & Primary KPI** | [Matching landing page URL + CPL/calls] |
 | **Constraints** | [Budget, deadline, platform policy] |
 
-*Score every Google RSA (30/90 char) and Meta ad draft out of 100 using the weighted rubric in `docs/PLAYBOOK_SYNTHESIS.md`. Rewrite anything below 75.*
+*Score every Google RSA (30/90 char) and Meta ad draft out of 100 using the weighted rubric in `references/PLAYBOOK_SYNTHESIS.md`. Rewrite anything below 75.*
 
 ---
 
