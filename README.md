@@ -47,6 +47,10 @@ Move forward when each gate is checked, not because a date passed.
 1. Paste `SKILL.md` as the system prompt and keep the context small. Add one template from `templates/working-templates.md` per task.
 2. Run the linter in your own terminal. Do not ask a small model to count words.
 
+### Using another AI app?
+
+Ready-made bundles for Gemini web, ChatGPT, Google Antigravity, Cursor, Windsurf, AGENTS.md agents, local models and any chat app are in [`Brandvegen-Copy/downloads`](https://github.com/Diocese-trees/Brandvegen-Copy/tree/main/downloads). They work even where Python cannot run, using a No-Code Mode.
+
 ### Step 2. Run `/start`
 
 The assistant asks for your track (A, B or both), mode (Solo is the default), target role or niche, real projects, 3 to 5 niche keywords, timezone and limits. Answer with facts only. If you do not know something, say so and it will be tagged `VERIFY`.
@@ -146,7 +150,7 @@ You can also write plain sentences, such as "my cold email feels too long". The 
 
 ## Check your drafts
 
-Run the linter before you send or publish. It counts words and characters exactly, so you do not have to trust a model's count.
+Run the linter before you send or publish. It counts words and characters exactly, so you do not have to trust a model's count. It needs Python 3.6 or newer and no packages. Use `python3`, or `python` or `py` on Windows. If your AI app cannot run Python, use the bundles in `Brandvegen-Copy/downloads`.
 
 ```
 python scripts/brandevegen_lint.py email draft.txt
