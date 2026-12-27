@@ -23,7 +23,7 @@ Use slash commands or reply with a single number (`1`, `2`, `3`, `4`) from the *
 | :--- | :--- | :--- |
 | `/warm` | `/bridge` | Build a 5-Day Warm-Signal Sequence (Day 1 LinkedIn comment -> Day 3 Email 1 -> Days 5-9 follow-ups) |
 | `/email` | `/outreach` | Draft Email 1 (74-80w) + 3-4 step follow-up sequence + `<15w` opener, 12w AI-summary & 8Q audit |
-| `/lint` | `/check` | Audit pasted email, LinkedIn post, carousel, bio, or CV bullets against banned words & limits |
+| `/lint` | `/check` | Audit pasted email, follow-up (`followup`), LinkedIn post, carousel, bio, or CV bullets against banned words & limits |
 | `/post [topic]` | `/linkedin` | Run full 13-stage LinkedIn Authority pack (Idea Card -> 12-point review -> Anti-Pod 60-min plan) |
 | `/video [topic]` | `/reel` | Optional 45-60s `9:16` Vertical Video Teardown with First-5-Second Spoken Keyword Rule |
 | `/close` | `/handoff` | Run Module 5: 24-48h Free-Slice delivery, 15-min call/interview script, objections, 1-page proposal |

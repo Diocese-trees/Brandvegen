@@ -5,6 +5,7 @@ Zero-dependency Python 3 utility for any LLM sandbox or local machine.
 
 Subcommands (use "-" as file path to read from stdin):
   python scripts/brandevegen_lint.py email draft.txt
+  python scripts/brandevegen_lint.py followup reply.txt [--final]
   python scripts/brandevegen_lint.py ai-summary draft.txt
   python scripts/brandevegen_lint.py linkedin post.txt
   python scripts/brandevegen_lint.py carousel slides.json
@@ -104,10 +105,62 @@ EMOJI_RE = re.compile(
 )
 
 
+# Text pasted from Word, Gmail, Notion or an LLM often has curly quotes, non-breaking spaces and a BOM
+# (Windows Notepad adds one). Normalize so banned phrases and the Subject line are still detected.
+_NORMALIZE = str.maketrans({
+    "\u2018": "'", "\u2019": "'", "\u201a": "'", "\u201b": "'",
+    "\u201c": '"', "\u201d": '"', "\u201e": '"',
+    "\u00a0": " ", "\u202f": " ", "\u200b": "", "\u200c": "", "\u200d": "", "\u2060": "", "\ufeff": "",
+})
+TEXT_MODES = ("email", "followup", "ai-summary", "linkedin", "coherence")
+
+
+def decode_bytes(data: bytes) -> str:
+    """UTF-8 (BOM tolerated); fall back to Windows-1252 for files saved by older Windows apps."""
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode("cp1252", errors="replace")
+
+
+def normalize_text(text: str) -> str:
+    return text.translate(_NORMALIZE)
+
+
+def normalize_obj(obj):
+    if isinstance(obj, str):
+        return normalize_text(obj)
+    if isinstance(obj, list):
+        return [normalize_obj(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: normalize_obj(v) for k, v in obj.items()}
+    return obj
+
+
+MAX_INPUT_BYTES = 2_000_000  # a draft or a JSON file is a few KB; refuse anything absurd instead of exhausting memory
+
+
 def read_input(path_arg: str) -> str:
     if path_arg == "-":
-        return sys.stdin.read()
-    return Path(path_arg).read_text(encoding="utf-8")
+        text = sys.stdin.read(MAX_INPUT_BYTES + 1)
+        if len(text) > MAX_INPUT_BYTES:
+            raise ValueError(f"input is larger than {MAX_INPUT_BYTES} characters")
+        return text.lstrip("\ufeff")
+    path = Path(path_arg)
+    if path.stat().st_size > MAX_INPUT_BYTES:
+        raise ValueError(f"file is larger than {MAX_INPUT_BYTES} bytes")
+    return decode_bytes(path.read_bytes())
+
+
+def load_json_object(raw: str):
+    """Parse JSON and require an object, so malformed input fails cleanly instead of crashing."""
+    try:
+        data = json.loads(raw)
+    except RecursionError:
+        raise ValueError("JSON is nested too deeply")
+    if not isinstance(data, dict):
+        raise ValueError(f"expected a JSON object at the top level, got {type(data).__name__}")
+    return data
 
 
 def find_banned_terms(text: str):
@@ -234,6 +287,12 @@ def lint_email(text: str):
         issues.append("P.S. opt-out uses spam-trigger word 'stop' (use 'nope' instead).")
     if body_text.count("?") >= 2:
         warnings.append(f"Body contains {body_text.count('?')} question marks (avoid stacking 2+ questions).")
+    if not re.search(r"reply\s+(with\s+)?[\"'\u201c]?yes", text, re.IGNORECASE):
+        warnings.append('No low-friction ask found (expected: Reply with "yes").')
+    if not re.search(r"\[[a-z0-9.-]+\.[a-z]{2,}\]", text, re.IGNORECASE):
+        warnings.append("No [domain.com] signature found (plain-text bracketed domain replaces links).")
+    if not re.search(r"\bnope\b", text, re.IGNORECASE):
+        warnings.append('No "nope" opt-out line found.')
 
     return {
         "mode": "cold_email",
@@ -246,6 +305,39 @@ def lint_email(text: str):
         "issues": issues,
         "warnings": warnings,
     }
+
+
+def lint_followup(text: str, final: bool = False):
+    """Follow-ups stay in the same thread and must be shorter than Email 1 (under 74 words)."""
+    if not text or not text.strip():
+        return {"mode": "followup", "status": "FAIL", "body_word_count": 0,
+                "issues": ["Input follow-up is empty."], "warnings": []}
+    subject, body_text, _, ps_lines = extract_email_parts(text)
+    wc = len(re.findall(r"\b[\w'-]+\b", body_text))
+    issues, warnings = [], []
+    if subject is not None:
+        warnings.append("Follow-ups reply in the same thread; drop the Subject line.")
+    if wc >= 74:
+        issues.append(f"Follow-up is {wc} words (must be shorter than Email 1, under 74).")
+    word_hits, weak_hits, phrase_hits, shape_hits = find_banned_terms(text)
+    if word_hits:
+        issues.append(f"Banned AI words found: {', '.join(word_hits)}")
+    if phrase_hits:
+        issues.append(f"Banned phrases found: {', '.join(phrase_hits)}")
+    issues.extend(shape_hits)
+    if weak_hits:
+        warnings.append(f"Weakener words found (consider cutting): {', '.join(weak_hits)}")
+    if "\u2014" in text or "\u2013" in text:
+        issues.append("Contains em-dash or en-dash (plain text only).")
+    if "!" in body_text:
+        issues.append("Contains exclamation mark in email body.")
+    urls = find_unbracketed_urls(text)
+    if urls:
+        issues.append(f"Contains link/URL before reply ({', '.join(urls)}).")
+    if final and not re.search(r"anyone better at", body_text, re.IGNORECASE):
+        issues.append('Final follow-up lacks the referral line ("is there anyone better at [Company] ...").')
+    return {"mode": "followup", "status": "PASS" if not issues else "FAIL",
+            "body_word_count": wc, "final_step": final, "issues": issues, "warnings": warnings}
 
 
 def lint_ai_summary(text: str):
@@ -643,23 +735,36 @@ def lint_state(data: dict):
         if key not in data:
             issues.append(f"Missing top-level key in state.json: '{key}'.")
 
+    def num(d, key):
+        v = d.get(key, 0)
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            issues.append(f"'{key}' must be a number, got {v!r}.")
+            return 0
+        return v
+
     deliv = data.get("deliverability", {})
     if isinstance(deliv, dict):
-        if deliv.get("bounce_rate_pct", 0) >= 2.0:
-            issues.append(f"Hard bounce rate is {deliv['bounce_rate_pct']}% (must stay <2.0%).")
-        if deliv.get("spam_complaint_pct", 0) >= 0.3:
-            issues.append(f"Spam complaint rate is {deliv['spam_complaint_pct']}% (hard ceiling <0.3%; safe target <0.1%).")
-        elif deliv.get("spam_complaint_pct", 0) >= 0.1:
-            warnings.append(f"Spam complaint rate is {deliv['spam_complaint_pct']}% (approaching 0.3% ceiling; safe target <0.1%).")
-        if deliv.get("daily_cap_per_inbox", 0) > 40:
-            warnings.append(f"Daily inbox cap is {deliv['daily_cap_per_inbox']} (recommended safe range: 20-40/inbox/day).")
+        bounce, spam, cap = num(deliv, "bounce_rate_pct"), num(deliv, "spam_complaint_pct"), num(deliv, "daily_cap_per_inbox")
+        if bounce >= 2.0:
+            issues.append(f"Hard bounce rate is {bounce}% (must stay <2.0%).")
+        if spam >= 0.3:
+            issues.append(f"Spam complaint rate is {spam}% (hard ceiling <0.3%; safe target <0.1%).")
+        elif spam >= 0.1:
+            warnings.append(f"Spam complaint rate is {spam}% (approaching 0.3% ceiling; safe target <0.1%).")
+        if cap > 40:
+            warnings.append(f"Daily inbox cap is {cap} (recommended safe range: 20-40/inbox/day).")
+        if data.get("metrics", {}).get("cold_emails_sent", 0) > 0 and not deliv.get("warmup_started_day_1"):
+            warnings.append("Cold emails logged but warmup_started_day_1 is false (check warmup before sending more).")
 
     li = data.get("linkedin_2027", {})
     if isinstance(li, dict):
         recent_dms = li.get("recent_dm_contacts", [])
+        if not isinstance(recent_dms, list):
+            issues.append("recent_dm_contacts must be a list.")
+            recent_dms = []
         if len(recent_dms) != len(set(x.lower() for x in recent_dms if isinstance(x, str))):
             warnings.append("Duplicate names inside recent_dm_contacts (enforce 3-post Anti-Pod DM cooldown).")
-        if li.get("ai_slop_notices_count", 0) > 0:
+        if num(li, "ai_slop_notices_count") > 0:
             warnings.append(f"{li['ai_slop_notices_count']} AI-slop analytics notice(s) logged; audit POV Swap-Test before next post.")
 
     if data.get("verify_flags"):
@@ -679,13 +784,14 @@ def main():
         sys.stdin.reconfigure(encoding='utf-8', errors='replace')
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-    parser = argparse.ArgumentParser(description="Brandevegen v1.3a Hardened Deterministic Linter")
+    parser = argparse.ArgumentParser(description="Brandevegen v1.3c Hardened Deterministic Linter")
     parser.add_argument(
         "command",
-        choices=["email", "ai-summary", "linkedin", "carousel", "coherence", "google-rsa", "rubric", "state"],
+        choices=["email", "followup", "ai-summary", "linkedin", "carousel", "coherence", "google-rsa", "rubric", "state"],
     )
     parser.add_argument("file", help="Path to text/JSON file to audit (or '-' for stdin)")
     parser.add_argument("state_file", nargs="?", help="Path to memory/state.json (required for 'coherence')")
+    parser.add_argument("--final", action="store_true", help="followup only: require the referral close line")
     args = parser.parse_args()
 
     try:
@@ -694,29 +800,39 @@ def main():
         print(json.dumps({"status": "FAIL", "issues": [f"Failed to read input: {exc}"]}, indent=2))
         sys.exit(2)
 
+    if args.command in TEXT_MODES:
+        raw = normalize_text(raw)
     try:
         if args.command == "email":
             result = lint_email(raw)
+        elif args.command == "followup":
+            result = lint_followup(raw, args.final)
         elif args.command == "ai-summary":
             result = lint_ai_summary(raw)
         elif args.command == "linkedin":
             result = lint_linkedin(raw)
         elif args.command == "carousel":
-            result = lint_carousel(json.loads(raw))
+            result = lint_carousel(normalize_obj(load_json_object(raw)))
         elif args.command == "coherence":
             if not args.state_file:
                 print(json.dumps({"status": "FAIL", "issues": ["'coherence' requires memory/state.json as 2nd argument."]}, indent=2))
                 sys.exit(2)
-            state_data = json.loads(Path(args.state_file).read_text(encoding="utf-8"))
+            state_data = load_json_object(read_input(args.state_file))
             result = lint_coherence(raw, state_data)
         elif args.command == "google-rsa":
-            result = lint_google_rsa(json.loads(raw))
+            result = lint_google_rsa(normalize_obj(load_json_object(raw)))
         elif args.command == "rubric":
-            result = score_rubric(json.loads(raw))
+            result = score_rubric(load_json_object(raw))
         else:
-            result = lint_state(json.loads(raw))
+            result = lint_state(load_json_object(raw))
     except json.JSONDecodeError as exc:
         print(json.dumps({"status": "FAIL", "issues": [f"Invalid JSON input: {exc}"]}, indent=2))
+        sys.exit(2)
+    except ValueError as exc:
+        print(json.dumps({"status": "FAIL", "issues": [f"Invalid input: {exc}"]}, indent=2))
+        sys.exit(2)
+    except Exception as exc:  # last resort: report a clean failure, never a raw traceback
+        print(json.dumps({"status": "FAIL", "issues": [f"Could not check this input ({type(exc).__name__}). Check the file format."]}, indent=2))
         sys.exit(2)
 
     print(json.dumps(result, indent=2))

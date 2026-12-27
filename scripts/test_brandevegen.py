@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +26,11 @@ def run_cli(args, stdin_text=None):
     )
     data = json.loads(res.stdout) if res.stdout.strip().startswith("{") else {}
     return res.returncode, data, res.stderr
+
+
+def run_raw(args):
+    res = subprocess.run([sys.executable, str(ROOT / args[0])] + args[1:], capture_output=True, text=True)
+    return res.returncode, res.stdout.strip(), res.stderr
 
 
 def main():
@@ -45,7 +51,7 @@ def main():
         "README.md", "SKILL.md", "AGENTS.md", "COMMANDS.md", ".gitignore",
         "adapters/UNIVERSAL_SETUP.md", "memory/MEMORY_TEMPLATE.md", "memory/state.json",
         "scripts/brandevegen_lint.py", "scripts/test_brandevegen.py",
-        "docs/RESEARCH_DRAFT.md", "docs/PLAYBOOK_SYNTHESIS.md", "docs/V1_3_2027_UPGRADES.md",
+        "docs/RESEARCH_DRAFT.md", "FAQ.md", "DISCLAIMER.md", "docs/MAINTENANCE.md", "docs/VERSIONS.md", "SECURITY.md", "docs/BRAND_KIT.md", "docs/NO_CODE_MODE.md", "scripts/build_downloads.py", "builds/core.md", "downloads/README.md", "references/Advegen-Brand-Kit.pdf", "scripts/build_claude.py", "docs/PLAYBOOK_SYNTHESIS.md", "docs/V1_3_2027_UPGRADES.md",
         "templates/working-templates.md", "references/dont-sound-like-ai.md",
         "references/Advegen-30-Day-Brand-Building-Method.pdf",
         "references/The-Cold-Email-Copy-Playbook.pdf",
@@ -53,7 +59,7 @@ def main():
         "references/LinkedIn-Content-Execution-Playbook-v2.4.pdf",
     ]
     missing = [f for f in required_files if not (ROOT / f).exists()]
-    check("All 19 required repo files exist", not missing, f"Missing: {missing}")
+    check("All required repo files exist", not missing, f"Missing: {missing}")
 
     # 2. Zero em/en dashes across all Markdown docs & zero legacy brand leaks
     md_files = list(ROOT.rglob("*.md"))
@@ -74,6 +80,114 @@ def main():
     import brandevegen_lint as bl
     w_hits, _, p_hits, s_hits = bl.find_banned_terms(readme_text)
     check("README.md has zero banned AI words/phrases/shapes", not (w_hits or p_hits or s_hits), f"w={w_hits}, p={p_hits}, s={s_hits}")
+
+    # Follow-up linter
+    good_fu = "Hey Sam, sent a note Tuesday about your 14 day invoice lag. Still happy to audit one invoice flow for free. Reply with yes and I will send it."
+    rc, out, _ = run_cli(["followup", "-"], good_fu)
+    check("followup passes a short clean reply", rc == 0 and out.get("status") == "PASS", out)
+    rc, out, _ = run_cli(["followup", "-"], "word " * 80)
+    check("followup fails when not shorter than Email 1", rc == 1, out)
+    rc, out, _ = run_cli(["followup", "-", "--final"], good_fu)
+    check("followup --final requires referral line", rc == 1 and any("referral" in i for i in out.get("issues", [])), out)
+    rc, out, _ = run_cli(["followup", "-", "--final"], "Hey Sam, is there anyone better at Northgate to reach out to about this?")
+    check("followup --final passes with referral line", rc == 0, out)
+
+    # State validator robustness
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
+        bad = json.loads((ROOT / "memory" / "state.json").read_text(encoding="utf-8"))
+        bad["deliverability"]["bounce_rate_pct"] = "2%"
+        json.dump(bad, tf)
+    rc, out, _ = run_cli(["state", tf.name])
+    check("state validator reports non-numeric bounce rate instead of crashing", rc == 1 and any("number" in i for i in out.get("issues", [])), out)
+    os.unlink(tf.name)
+
+    # Email structural warnings
+    rc, out, _ = run_cli(["email", "-"], "Subject: Invoice lag\n\nHey Sam, do invoices at Northgate take 14 days to clear?\n\nBest,\nAlex")
+    check("email warns on missing ask, signature domain and opt-out", any("ask" in w for w in out.get("warnings", [])) and any("opt-out" in w for w in out.get("warnings", [])), out)
+
+    # Input robustness: BOM, CRLF, curly quotes, Windows-1252
+    win_email = ("\ufeffSubject: Invoice lag at Northgate\r\n\r\nHey Sam, in today\u2019s world do invoices at Northgate take 14 days to clear?\r\n\r\n"
+                 "I will send a one page audit free. Reply with \u201cyes\u201d.\r\n\r\nAlex\r\n[alexdesign.co]\r\nP.S. Not relevant? Reply \u201cnope\u201d.\r\n")
+    with tempfile.TemporaryDirectory() as td:
+        f_utf = Path(td) / "bom.txt"
+        f_utf.write_bytes(win_email.encode("utf-8"))
+        rc, out, _ = run_cli(["email", str(f_utf)])
+        check("linter flags a curly-apostrophe banned phrase (BOM + CRLF file)", rc == 1 and any("today's world" in i for i in out.get("issues", [])), out)
+        f_win = Path(td) / "cp1252.txt"
+        f_win.write_bytes(win_email.replace("\ufeff", "").encode("cp1252"))
+        rc, out, _ = run_cli(["email", str(f_win)])
+        check("linter reads a Windows-1252 file instead of failing", out.get("mode") == "cold_email" and any("today's world" in i for i in out.get("issues", [])), out)
+        f_state = Path(td) / "state_bom.json"
+        f_state.write_bytes(b"\xef\xbb\xbf" + (ROOT / "memory" / "state.json").read_bytes())
+        rc, out, _ = run_cli(["state", str(f_state)])
+        check("state.json saved with a BOM still validates", rc == 0, out)
+    rc, out, _ = run_cli(["email", "-"], win_email)
+    check("stdin input with BOM and curly quotes is normalized", rc == 1 and any("today's world" in i for i in out.get("issues", [])), out)
+
+    # Skill front matter must be safe YAML (an unquoted ': ' in a description breaks Gemini and others)
+    for fm_path in [ROOT / "SKILL.md"]:
+        m = re.match(r"---\n(.*?)\n---", fm_path.read_text(encoding="utf-8"), re.S)
+        bad_lines = [ln for ln in (m.group(1).splitlines() if m else ["no front matter"])
+                     if ln.partition(": ")[2] and not ln.partition(": ")[2].startswith(('"', "'")) and (": " in ln.partition(": ")[2] or " #" in ln.partition(": ")[2])]
+        check(f"{fm_path.name} front matter is valid YAML (no bare ': ' in values)", m is not None and not bad_lines, bad_lines)
+
+    # Security and robustness: malformed JSON must fail cleanly, never with a traceback
+    odd = ["[]", "null", '"x"', "5", "not json", "", "[" * 5000 + "]" * 5000, '{"profile": [], "deliverability": "x", "linkedin": 5}']
+    crashed = []
+    for mode in ("carousel", "google-rsa", "rubric", "state"):
+        for payload in odd:
+            res = subprocess.run([sys.executable, str(LINT), mode, "-"], input=payload, capture_output=True, text=True)
+            if "Traceback" in res.stderr or not res.stdout.strip().startswith("{"):
+                crashed.append((mode, payload[:12]))
+    check("JSON modes never crash on malformed or oddly shaped input", not crashed, crashed)
+    res = subprocess.run([sys.executable, str(LINT), "email", "-"], input="a " * 1_500_000, capture_output=True, text=True)
+    check("oversized input is refused cleanly", res.returncode == 2 and "larger than" in res.stdout, res.stdout[:120])
+    src = LINT.read_text(encoding="utf-8")
+    check("linter has no command execution or network imports", not re.search(r"\b(subprocess|socket|urllib|requests|os\.system|eval\(|exec\()", src))
+    gi = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    check(".gitignore keeps personal state and keys out of git", all(x in gi.splitlines() for x in ("memory/my-state.json", ".env")), gi)
+    rc, o, e = run_raw(["scripts/build_claude.py", str(ROOT)])
+    check("build_claude.py refuses to build inside the source repo", rc != 0 and "Refusing" in (o + e), o + e)
+
+    # Per-LLM bundles
+    rc, out_txt, err_txt = run_raw(["scripts/build_downloads.py", "--check"])
+    check("download bundles build within host limits", rc == 0 and out_txt.startswith("OK"), out_txt + err_txt)
+    import zipfile as _zf
+    for t_name in ("gemini-web-skill", "gemini-web", "chatgpt", "antigravity", "cursor", "windsurf", "agents-md", "local-llm", "generic-chat"):
+        matches = list((ROOT / "downloads").glob(f"brandevegen-{t_name}-v*.zip"))
+        check(f"downloads/ has a {t_name} bundle", len(matches) == 1, matches)
+    cl = list((ROOT / "downloads").glob("brandevegen-claude-v*.skill"))
+    check("downloads/ has the Claude .skill", len(cl) == 1, cl)
+    if cl:
+        with zipfile.ZipFile(cl[0]) as zc:
+            check("Claude .skill has brandevegen/SKILL.md", "brandevegen/SKILL.md" in zc.namelist(), zc.namelist()[:5])
+        sums = (ROOT / "downloads" / "SHA256SUMS.txt").read_text()
+        check("SHA256SUMS lists every download", all(f.name in sums for f in (ROOT / "downloads").glob("brandevegen-*") ), sums[-200:])
+    ag = next((ROOT / "downloads").glob("brandevegen-antigravity-v*.zip"))
+    with _zf.ZipFile(ag) as z:
+        skill_md = z.read(".agents/skills/brandevegen/SKILL.md").decode("utf-8")
+    gm = next((ROOT / "downloads").glob("brandevegen-gemini-web-v*.zip"))
+    with _zf.ZipFile(gm) as z:
+        gnames = z.namelist()
+        gtext = " ".join(z.read(n).decode("utf-8") for n in gnames)
+    check("gemini-web bundle has no code or data files", not any(n.endswith((".py", ".js", ".sh", ".json")) for n in gnames), gnames)
+    check("gemini-web bundle never mentions python or the linter", not re.search(r"python|brandevegen_lint|\.py\b", gtext, re.I))
+    gs = next((ROOT / "downloads").glob("brandevegen-gemini-web-skill-v*.zip"))
+    with _zf.ZipFile(gs) as z:
+        sn = z.namelist()
+        stext = " ".join(z.read(n).decode("utf-8") for n in sn)
+    check("gemini-web-skill has SKILL.md at the zip root", "SKILL.md" in sn, sn)
+    check("gemini-web-skill has no code, data or hidden files", not any(n.endswith((".py", ".js", ".sh", ".json", ".ipynb")) or "/." in n or n.startswith(".") for n in sn), sn)
+    check("gemini-web-skill never mentions python or the linter", not re.search(r"python|brandevegen_lint|\.py\b|state\.json", stext, re.I))
+    gemini_files = [n for z_path in (gm, gs) for n in _zf.ZipFile(z_path).namelist()]
+    check("Gemini bundles contain only .md and .txt files", all(n.endswith((".md", ".txt")) for n in gemini_files), gemini_files)
+    exec_bits = [i.filename for z_path in (gm, gs) for i in _zf.ZipFile(z_path).infolist() if (i.external_attr >> 16) & 0o111]
+    check("Gemini bundles have no executable file permissions", not exec_bits, exec_bits)
+    ug = (ROOT / "adapters" / "UNIVERSAL_SETUP.md").read_text(encoding="utf-8")
+    gem_sec = ug.split("## 2.")[0]
+    check("setup guide sends Gemini users to the code-free bundles only", "gemini-web-skill" in gem_sec and "Do not upload this repo" in gem_sec and "brandevegen-v1.3a.zip" not in gem_sec, gem_sec[-300:])
+    check("gemini-web bundle fits the 10 knowledge file cap", sum(n.startswith("knowledge/") for n in gnames) <= 10, gnames)
+    check("antigravity SKILL.md has name and description frontmatter", skill_md.startswith("---\nname: brandevegen\ndescription: "), skill_md[:80])
 
     # 5. Clean state.json passes validator
     rc, out, _ = run_cli(["state", str(ROOT / "memory" / "state.json")])

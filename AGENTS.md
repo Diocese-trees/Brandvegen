@@ -17,7 +17,7 @@ When operating in this workspace, read files in this order:
 ## Non-Negotiable Agent Constraints
 
 - **Zero Fabrication:** Never invent metrics, quotes, employers, testimonials, or scarcity. Tag unverified facts `VERIFY`.
-- **Deterministic Linting:** Whenever Python/shell execution is available, run `python scripts/brandevegen_lint.py` (`email`, `ai-summary`, `linkedin`, `carousel`, `coherence`, `google-rsa`, `rubric`, `state`; supports `-` for stdin) rather than eyeballing counts or limits.
+- **Deterministic Linting:** Whenever Python/shell execution is available, run `python scripts/brandevegen_lint.py` (`email`, `followup`, `ai-summary`, `linkedin`, `carousel`, `coherence`, `google-rsa`, `rubric`, `state`; supports `-` for stdin) rather than eyeballing counts or limits.
 - **Automated Verification:** Run `python scripts/test_brandevegen.py` after any edit to scripts, templates, or core docs.
 - **Universal UX:** End every substantive turn with 3 to 4 numbered quick-pick `Next Actions` buttons (`[1] /command ...`) unless native UI buttons were rendered.
 - **Portable State:** Emit one unified Memory Snapshot whenever a Gate passes or the user calls `/save`.
