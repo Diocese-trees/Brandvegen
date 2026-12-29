@@ -173,9 +173,31 @@ python scripts/brandevegen_lint.py state memory/state.json
 
 Use `-` in place of the file name to read from stdin. Cold email limits: 74 to 80 words for Email 1 (under 90 max), no links or attachments until they reply, and no dashes, bold or bullets.
 
+## What is new in v1.4
+
+Every new script uses the Python standard library only, runs offline with zero network calls, and never writes DMs. Gemini web bundles include code-free manual lookup tables (`NO_CODE_V14_TOOLS.md`) for the same checks.
+
+| Area | Tools & data | Commands |
+| --- | --- | --- |
+| **Humanizer & AI panel** | `humanize.py`, `detect.py`, `slop.json`, `templates/voice.md` | `/humanize`, `/voice` |
+| **Hook Lab & video pacing** | `hookscore.py`, `hooks.json` (68 formulas), `beats.py` | `/hook`, `/video` |
+| **Track A: Get a job** | `ats.py`, `terms.json`, `cover.py`, `star.py`, `questions.json`, offline `offer.py` | `/resume`, `/cover`, `/interview`, `/offer-calc` |
+| **Track B: Land a client** | `deals.py`, `coach.py`, `objections.json`, `proposal.py`, `winback.py`, `forecast.py` | `/pipeline`, `/objection`, `/proposal`, `/winback`, `/forecast` |
+| **Multi-platform pack** | `count.py`, `thread.py`, `caption.py`, `swipe.py`, `audit.py`, `profile-rubrics.json` | `/x-post`, `/thread`, `/caption`, `/swipe`, `/audit`, `/profile-score` |
+
+## Test status across all versions
+
+| Version | Branch / Repo | Result | Notes |
+| --- | --- | --- | --- |
+| **v1.4 (current)** | `main` (`Brandvegen-Copy`, `Brandvegen`) | **97 / 97 pass** | 29 v1.4 checks + 68 core checks; 10/10 SHA256 OK; 0/19 scripts with network or shell calls |
+| **v1.3c** | `archive/v1.3c` | **68 / 68 pass** | Per-host downloads, code-free Gemini bundles, linter hardening |
+| **v1.3b** | `archive/v1.3b` | **25 / 25 pass** | Follow-up linter and leaner `SKILL.md` |
+| **v1.3a** | `archive/v1.3a` | **18 / 19 pass** | Historical release; one banned-word flag in old `README.md`, fixed in v1.3b |
+
 ## Core rules
 
 - **Real facts only.** Never invent numbers, client wins, quotes or fake urgency.
+- **No DM writing.** Brandevegen does not draft DMs, LinkedIn invite notes or message requests.
 - **Short cold emails.** Plain text, one pain, one proof, one low-friction ask.
 - **Simple follow-ups.** 3 to 4 follow-ups every other working day in the same thread, ending with a short referral line.
 - **Plain language.** Cut stiff buzzwords and hype. The linter flags them.
