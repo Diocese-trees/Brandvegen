@@ -1,0 +1,715 @@
+{
+  "version": "1.4.0",
+  "note": "Unified offline hook formula library for LinkedIn, short-form video, and X. Zero DM hooks.",
+  "platforms": {
+    "linkedin": {
+      "version": "1.0",
+      "note": "21 hook formulas. Line 1 of a LinkedIn post is the whole game - the feed truncates at roughly 210 characters on desktop and 140 on mobile before 'see more', so the hook has to survive alone. Every formula here has a template, a filled example, what it is for, and the way it usually gets ruined.",
+      "rules": [
+        "One idea per hook. If it needs a comma splice, it needs two posts.",
+        "Line 2 is not a hook, it is the payoff of line 1. Never waste it on setup.",
+        "No question marks in line 1 unless the question is specific enough that only you could ask it.",
+        "Numbers beat adjectives. '$4,200' beats 'a lot of money' every time.",
+        "If the hook works with any other person's name on it, it is not your hook."
+      ],
+      "hooks": [
+        {
+          "id": 1,
+          "name": "Contrarian Take",
+          "template": "Everyone says {common advice}. After {specific experience}, I think that is wrong.",
+          "example": "Everyone says post daily. I posted 4x a week for a year and beat every daily poster in my niche.",
+          "best_for": "Establishing a point of view. Highest comment rate of any formula.",
+          "trap": "Being contrarian about something nobody believes. The belief has to be genuinely common."
+        },
+        {
+          "id": 2,
+          "name": "Number Reveal",
+          "template": "I {did thing} for {N} {days/weeks}. Here is what actually happened.",
+          "example": "I sent 400 cold DMs in 30 days. 11 replied. 2 became clients.",
+          "best_for": "Experiments, challenges, anything with a countable result.",
+          "trap": "Burying the number. Put it in line 1 or the formula does nothing."
+        },
+        {
+          "id": 3,
+          "name": "Mistake Confession",
+          "template": "{Specific cost} is what {one mistake} cost me.",
+          "example": "$18,000 is what not having a contract cost me last March.",
+          "best_for": "Trust. People forward the posts where you look bad.",
+          "trap": "A fake-humble mistake. 'I care too much' reads as a brag and kills the post."
+        },
+        {
+          "id": 4,
+          "name": "Before / After",
+          "template": "{Time ago} I was {low state}. Today I {high state}. The difference was {one thing}.",
+          "example": "18 months ago I was writing proposals at 2am. Today I send them in 6 minutes. One template did it.",
+          "best_for": "Proof you have travelled the distance your reader wants to travel.",
+          "trap": "Three-part transformations. Name one lever or the reader stops believing you."
+        },
+        {
+          "id": 5,
+          "name": "The List Promise",
+          "template": "{N} things I wish someone had told me before {milestone}.",
+          "example": "7 things I wish someone had told me before I hired my first employee.",
+          "best_for": "Saves. Highest save rate of the 21, which LinkedIn weights heavily.",
+          "trap": "N above 10. The reader does not believe you have 15 good ones, and you do not."
+        },
+        {
+          "id": 6,
+          "name": "Insider Secret",
+          "template": "After {N} years {doing thing}, here is the part nobody puts in the {job posting/course/pitch}.",
+          "example": "After 9 years in agency sales, here is the part nobody puts in the job posting.",
+          "best_for": "Credentialed takes. Works only if the years are real.",
+          "trap": "Promising a secret and delivering common knowledge. The comments will say so."
+        },
+        {
+          "id": 7,
+          "name": "The Callout",
+          "template": "If you are still {doing outdated thing}, stop.",
+          "example": "If you are still writing your LinkedIn posts in the LinkedIn composer, stop.",
+          "best_for": "Short posts with one instruction. Fastest to write of the 21.",
+          "trap": "Calling out something nobody does. Or worse, calling out your own audience with contempt."
+        },
+        {
+          "id": 8,
+          "name": "Question Trap",
+          "template": "{Specific scenario with a real cost}. What do you do?",
+          "example": "Your best client asks for a 40% discount and hints they will leave without it. What do you do?",
+          "best_for": "Comment volume. People answer scenarios, they ignore 'thoughts?'.",
+          "trap": "A question with an obvious right answer. There has to be a real fork."
+        },
+        {
+          "id": 9,
+          "name": "Story Cold Open",
+          "template": "\"{Line of dialogue}\"\\n\\n{Who said it, when, and why it mattered}.",
+          "example": "\"We are going with someone cheaper.\"\\n\\nThat email arrived 40 minutes after I sent my best proposal of the year.",
+          "best_for": "Long-form storytelling posts. Highest dwell time.",
+          "trap": "Dialogue nobody would actually say. Use the real line, including the ugly parts."
+        },
+        {
+          "id": 10,
+          "name": "The Receipt",
+          "template": "{Screenshot or hard number}. {One sentence of context}.",
+          "example": "3 clients, 11 days, zero calls booked. Here is the exact sequence that did it.",
+          "best_for": "Anything you can prove. Pair with an image and reach roughly doubles.",
+          "trap": "A receipt with no story attached. The number opens the door, the story is the room."
+        },
+        {
+          "id": 11,
+          "name": "Myth Bust",
+          "template": "{Popular explanation} is not why {bad outcome} is happening to you.",
+          "example": "The algorithm is not why your posts are dying.",
+          "best_for": "Reframing. Sets you up to deliver the real cause in line 3.",
+          "trap": "Busting the myth and never naming the replacement. Always name it."
+        },
+        {
+          "id": 12,
+          "name": "The Comparison",
+          "template": "{Expensive option} vs {cheap option}. {Surprising verdict}.",
+          "example": "A $12,000 brand agency vs a $20 tool and a weekend. The weekend won.",
+          "best_for": "Tool and process posts. Very high share rate.",
+          "trap": "An unfair comparison. Concede what the expensive option genuinely does better."
+        },
+        {
+          "id": 13,
+          "name": "Permission Slip",
+          "template": "You are allowed to {thing the reader feels guilty about}.",
+          "example": "You are allowed to turn down work that pays well and makes you miserable.",
+          "best_for": "Reach beyond your niche. These travel further than tactical posts.",
+          "trap": "Generic self-care. It has to be specific to the working life of your reader."
+        },
+        {
+          "id": 14,
+          "name": "Pattern Interrupt",
+          "template": "{One word or three-word line, full stop.}",
+          "example": "I got fired.",
+          "best_for": "Stopping the scroll cold. Whitespace does the work.",
+          "trap": "Overuse. Once a month. Every post starting this way reads as a tic."
+        },
+        {
+          "id": 15,
+          "name": "The Warning",
+          "template": "{Common practice} is quietly costing you {specific thing they care about}.",
+          "example": "Your 'quick call to align' is quietly costing you six hours a week.",
+          "best_for": "Problem-aware audiences who have not connected cause to cost.",
+          "trap": "Fear with no exit. Give the fix in the same post or you have just made someone anxious."
+        },
+        {
+          "id": 16,
+          "name": "Good vs Great",
+          "template": "Good {role} {do X}. Great {role} {do Y}.",
+          "example": "Good salespeople answer the question. Great salespeople ask why it was asked.",
+          "best_for": "Quotable one-liners. Screenshot bait.",
+          "trap": "A distinction that is really just 'try harder'. Y has to be a different action, not more effort."
+        },
+        {
+          "id": 17,
+          "name": "Time Anchor",
+          "template": "{Task} used to take me {long time}. It now takes {short time}.",
+          "example": "Writing a week of posts used to take me 5 hours. It now takes 20 minutes.",
+          "best_for": "Tool, system and automation posts. The strongest hook shape for a how-to.",
+          "trap": "An unbelievable ratio. 5 hours to 20 minutes lands. 5 hours to 8 seconds does not."
+        },
+        {
+          "id": 18,
+          "name": "The Unpopular Rule",
+          "template": "I do not {widely accepted practice}. Ever. Here is why.",
+          "example": "I do not take discovery calls. Ever.",
+          "best_for": "Positioning. Attracts the right clients by repelling the wrong ones.",
+          "trap": "A rule you break constantly. Someone in the comments will know."
+        },
+        {
+          "id": 19,
+          "name": "Curiosity Gap",
+          "template": "The {superlative} {thing} I ever {verb} {broke the obvious rule}.",
+          "example": "The best hire I ever made failed the interview.",
+          "best_for": "Openers that force the 'see more' tap.",
+          "trap": "A gap you never close. Pay it off by line 4 or you have written clickbait."
+        },
+        {
+          "id": 20,
+          "name": "The Walk-Away",
+          "template": "I {fired/quit/deleted/cancelled} {valuable thing}. {Result}.",
+          "example": "I fired my highest-paying client in January. Revenue is up 30%.",
+          "best_for": "Values posts with a business result attached. Very high engagement.",
+          "trap": "Walking away with no cost. Name what it actually cost you or it reads as theatre."
+        },
+        {
+          "id": 21,
+          "name": "The Direct Value",
+          "template": "Here is the exact {artifact} I used to {specific outcome}. Steal it.",
+          "example": "Here is the exact 4-line email I used to reopen 3 dead deals. Steal it.",
+          "best_for": "Lead magnets and comment-for-link posts. Highest conversion of the 21.",
+          "trap": "Making them ask for something you could have just posted. Give the artifact away in the post."
+        }
+      ]
+    },
+    "video": {
+      "version": "1.0",
+      "note": "26 hook formulas for Reels. A Reel has two hooks that fire at the same time and they are not the same sentence: the first thing you say, and the first thing on screen. The spoken hook has about two seconds. The on-screen hook has about one, because it is read before it is heard. Every formula here carries a template, a filled example, the on-screen version, what it is for, and the way it usually gets ruined. Each formula also carries a `match` regex, so the same vocabulary can name a hook found in the wild and not only write a new one. Walk them in `classify_order`, which is most specific first, case-insensitive.",
+      "rules": [
+        "Write the spoken line and the on-screen line separately. On screen is the shorter, blunter one, six words or fewer, no punctuation it does not need.",
+        "No setup. The video starts at the sentence you would normally reach at second six.",
+        "Say the number. 'A lot' is not a number and neither is 'so much time'.",
+        "The first frame is a hook too. A static talking head at 0:00 with no motion and no text is three hooks wasted.",
+        "If the hook would work for anyone else in your niche, it is not your hook. Put the thing only you can say in it.",
+        "A hook promises something. Deliver it before the halfway mark or the retention you bought gets handed back."
+      ],
+      "hooks": [
+        {
+          "id": 1,
+          "name": "Cost Confession",
+          "template": "{Specific amount} is what {one mistake} cost me.",
+          "example": "$18,000 is what one missing clause cost me.",
+          "on_screen": "$18,000 MISTAKE",
+          "best_for": "Trust, fast. People finish the videos where you are the one who looks bad.",
+          "trap": "A fake cost. 'It cost me my peace of mind' is not a number and everybody can hear that.",
+          "match": "\\$\\s?\\d[\\d,]*\\s+(?:is|was) what\\b|\\bcost (?:me|us|him|her|them)\\b|\\blost\\b[^.!?]{0,20}\\$\\s?\\d"
+        },
+        {
+          "id": 2,
+          "name": "Negative Command",
+          "template": "Stop {common action}. Do {alternative} instead.",
+          "example": "Stop posting three times a day. Post twice and reply to every comment for an hour.",
+          "on_screen": "STOP POSTING DAILY",
+          "best_for": "Saves and arguments. The imperative gets attention that a statement does not.",
+          "trap": "Telling people to stop doing something nobody does. The habit has to be one the viewer recognises in themselves.",
+          "match": "^\\s*(?:stop|quit|never|don'?t|dont|please)\\b[^.!?]{0,30}\\b(?:do|be|make|buy|use|start|say|post|send|take|charge)?\\b|\\b(?:do not|don'?t|dont|never) (?:do|be|make|buy|use|start|say|post|take)\\b|\\bquit your\\b"
+        },
+        {
+          "id": 3,
+          "name": "Nobody Tells You",
+          "template": "Nobody tells you that {uncomfortable truth about the thing they want}.",
+          "example": "Nobody tells you that your first 30 reels are supposed to flop.",
+          "on_screen": "YOUR FIRST 30 WILL FLOP",
+          "best_for": "New audiences. It positions you as the person who says the quiet part.",
+          "trap": "Picking a truth everybody already says. If the comments are agreeing before you finish, it was not a secret.",
+          "match": "\\b(?:nobody|no one|nobody ever)\\s+(?:ever\\s+)?(?:tells|told|talks|talked|says|said|mentions|teaches)\\b|\\bwhat (?:nobody|no one) (?:tells|says)\\b"
+        },
+        {
+          "id": 4,
+          "name": "The Replacement",
+          "template": "{This thing} replaced {expensive thing} for {price}.",
+          "example": "This $12 tool replaced the editor I was paying $2,000 a month.",
+          "on_screen": "$2,000 -> $12",
+          "best_for": "Demos and tool videos. The price gap does the work.",
+          "trap": "Overstating the replacement. If it replaced 60% of the job, say 60%, or the comments will say it for you.",
+          "match": "\\breplaced?\\b[^.!?]*\\$\\s?\\d|\\$\\s?\\d[^.!?]*\\breplaced?\\b|\\binstead of (?:paying|hiring)\\b"
+        },
+        {
+          "id": 5,
+          "name": "Time Collapse",
+          "template": "This used to take me {long time}. It now takes {short time}.",
+          "example": "Proposals used to take me five hours. They take twenty minutes now.",
+          "on_screen": "5 HOURS -> 20 MIN",
+          "best_for": "Process videos where the payoff is speed. Reads instantly on screen.",
+          "trap": "A ratio nobody believes. 40 hours to 4 seconds gets treated as a lie even when it is true.",
+          "match": "\\bused to take\\b|\\bnow (?:it )?(?:only )?takes?\\b|\\btakes? (?:me )?\\d+\\s*(?:sec|second|min|minute|hour|hr)"
+        },
+        {
+          "id": 6,
+          "name": "The Receipt",
+          "template": "I {did thing} for {N days}. Here are the actual numbers.",
+          "example": "I posted one reel a day for 60 days. Here is what it did to my DMs.",
+          "on_screen": "60 DAYS. REAL NUMBERS.",
+          "best_for": "Experiments. Pairs with a screen recording of the real dashboard, which is the whole value.",
+          "trap": "Not showing the screen. A numbers video with no screen recording is a numbers claim.",
+          "match": "\\bi\\s+\\w+(?:ed)?\\s+[^.!?]{0,30}\\bfor\\s+\\d+\\s+(?:days?|weeks?|months?|years?)\\b|\\bhere (?:are|is) (?:the|my)\\b[^.!?]*\\bnumbers\\b|\\bwe(?:'ll| will)? do \\$\\s?\\d"
+        },
+        {
+          "id": 7,
+          "name": "Wrong Way, Right Way",
+          "template": "You are doing {thing} wrong, and it is not your fault. {The fix}.",
+          "example": "You are writing captions wrong, and it is not your fault. Instagram hides everything after line one.",
+          "on_screen": "YOUR CAPTIONS ARE CUT",
+          "best_for": "Teaching. The 'not your fault' half stops it reading as an insult, which is what kills this one.",
+          "trap": "Skipping the absolution. 'You are doing it wrong' on its own makes people leave rather than learn.",
+          "match": "\\b(?:big(?:gest)?|common|the) mistake\\b|\\bmistake (?:that|people|i)\\b|\\byou'?(?:re| are) doing\\b[^.!?]*\\bwrong\\b|\\bdoing (?:it|this) wrong\\b"
+        },
+        {
+          "id": 8,
+          "name": "Insider Leak",
+          "template": "I spent {N years} {inside the thing}. Here is what we never said out loud.",
+          "example": "I spent six years selling agency retainers. Here is what we never put in the proposal.",
+          "on_screen": "6 YEARS INSIDE",
+          "best_for": "Authority without a credential slide. Works only if the years are real.",
+          "trap": "Promising a secret and delivering the brochure. The comments are merciless about this one.",
+          "match": "\\bi (?:spent|worked|ran|was|have been)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*years?\\b|\\bwe never (?:told|said|showed)\\b|\\bnobody (?:puts|tells you about)\\b|\\bi (?:sell|sold|run)\\b[^.!?]*\\$\\s?\\d"
+        },
+        {
+          "id": 9,
+          "name": "The Steal",
+          "template": "Steal this {artifact}. It took me {time} to get right.",
+          "example": "Steal this four-line follow-up. It took me two years and a lot of dead leads.",
+          "on_screen": "STEAL THIS",
+          "best_for": "Saves and sends, which are the two metrics that move reach the most.",
+          "trap": "The artifact not being on screen. If they cannot screenshot it, there is nothing to steal.",
+          "match": "^\\s*steal\\b|\\bsteal (?:this|these|my)\\b|^\\s*(?:here'?s|this is) (?:the|my) (?:exact|literal)\\b"
+        },
+        {
+          "id": 10,
+          "name": "If This, Then Watch",
+          "template": "If you {specific situation}, this {short time} fixes it.",
+          "example": "If your reels get views and no followers, the next 40 seconds fix it.",
+          "on_screen": "VIEWS BUT NO FOLLOWERS?",
+          "best_for": "Qualifying hard. Fewer people stay, and the ones who do are the ones who buy.",
+          "trap": "A situation so broad it qualifies nobody. 'If you want to grow' is not a situation.",
+          "match": "^\\s*if (?:you|i|we|your|my|they)\\b"
+        },
+        {
+          "id": 11,
+          "name": "Numbered With A Favourite",
+          "template": "{N} {things} that {outcome}. Number {k} is the one nobody uses.",
+          "example": "Five caption edits that double saves. Number four is the one nobody does.",
+          "on_screen": "5 EDITS. #4 IS THE ONE.",
+          "best_for": "Retention through the middle: naming a favourite gives people a reason to stay past three.",
+          "trap": "N above seven. Nobody believes you have nine good ones, and you do not.",
+          "match": "^\\s*(?:here are\\s+)?\\d+\\s+\\w+|\\bnumber \\d+\\b|\\b(?:three|four|five|seven|ten)\\s+\\w+\\s+(?:every|that|you)\\b"
+        },
+        {
+          "id": 12,
+          "name": "The Objection",
+          "template": "\"{Objection they actually say}.\" Fine. Here is the version that works anyway.",
+          "example": "\"I don't want to be on camera.\" Fine. Here is the faceless version that still sells.",
+          "on_screen": "\"I HATE BEING ON CAMERA\"",
+          "best_for": "Selling to the people who already said no once.",
+          "trap": "Inventing the objection. Pull it verbatim from a DM or a comment, including the bad grammar.",
+          "match": "^\\s*[\\\"“'][^\\\"”']{5,120}[\\\"”'][,.]?\\s*(?:fine|ok|okay|sure|right|here)"
+        },
+        {
+          "id": 13,
+          "name": "Before And After, On Screen",
+          "template": "{Show the old thing}. {Show the new thing}. {One sentence on the lever}.",
+          "example": "This was my profile in March. This is it now. I changed the name field, nothing else.",
+          "on_screen": "MARCH  /  NOW",
+          "best_for": "Anything visual. The cut between the two frames is the hook, the words are secondary.",
+          "trap": "Three levers. Name one thing that changed or the transformation stops being believable.",
+          "match": "\\b(?:this|that) was\\b[^.!?]*[.!?]\\s*(?:this|that) is\\b|\\bbefore\\b[^.!?]*\\bafter\\b|\\bi (?:look|looked) back at\\b"
+        },
+        {
+          "id": 14,
+          "name": "The Callout",
+          "template": "{Specific group}, this is the one you have been ignoring.",
+          "example": "Photographers charging under $2,000: this is the pricing page you have been avoiding.",
+          "on_screen": "PHOTOGRAPHERS UNDER $2K",
+          "best_for": "Cutting a broad audience down to the one that converts. Send rate goes up because people tag each other.",
+          "trap": "A group so large it is not a callout. 'Entrepreneurs' is not a group.",
+          "match": "^\\s*(?:every|all|any)\\s+\\w+|^\\s*[a-z][\\w ]{2,28}(?:ers|ists|ors|ants)\\b\\s*[,:]|^\\s*for (?:viewers|people|anyone|those|everyone)\\b|^\\s*(?:attention|listen up)\\b"
+        },
+        {
+          "id": 15,
+          "name": "The Flop Record",
+          "template": "My first {N} {attempts} did nothing. Here is what changed on {N+1}.",
+          "example": "My first 47 reels averaged 300 views. Number 48 did 400,000. One thing was different.",
+          "on_screen": "47 FLOPS, THEN THIS",
+          "best_for": "People at the start, which is most of the audience. High comment rate.",
+          "trap": "Making the change sound like luck. If the answer is 'I got lucky', there is no video.",
+          "match": "\\bmy first\\s+\\d+\\b|\\bfirst\\s+\\d+\\s+(?:reels?|videos?|posts?|clients?|months?)\\b"
+        },
+        {
+          "id": 16,
+          "name": "The Verbatim Question",
+          "template": "\"{Question exactly as it was asked}\" - I get this every week.",
+          "example": "\"How do I post consistently without hating it?\" I get this one every week.",
+          "on_screen": "ASKED EVERY WEEK",
+          "best_for": "Search. A question typed the way people type it is what Instagram search is matching against.",
+          "trap": "Tidying the question up. The value is that it is in their words, typos and all.",
+          "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|have you|would you)\\b[^?]{3,110}\\?"
+        },
+        {
+          "id": 17,
+          "name": "Head To Head",
+          "template": "{A} versus {B}. I ran both for {time} and one of them was not close.",
+          "example": "Carousels versus reels. I ran both for 90 days and it was not close.",
+          "on_screen": "CAROUSELS vs REELS",
+          "best_for": "Comments. People arrive already holding an opinion, which is the point.",
+          "trap": "Refusing to pick. A comparison with a diplomatic ending is a video with no ending.",
+          "match": "\\b(?:vs\\.?|versus)\\b|\\bdifferences? between\\b|\\b(?:a|the) or (?:b|the)\\b"
+        },
+        {
+          "id": 18,
+          "name": "Cold Open Demo",
+          "template": "{Start mid-action, already doing the thing.} Watch what this does.",
+          "example": "Watch what happens when I paste a competitor's caption into this.",
+          "on_screen": "WATCH THIS",
+          "best_for": "Screen recordings and anything with a visible result. No setup at all, the hand is already moving.",
+          "trap": "A result that takes twelve seconds to arrive. If the payoff is slow, cut to it and show the wait afterwards.",
+          "match": "^\\s*watch (?:what|this|me)\\b|^\\s*(?:let me|lemme) show you\\b|^\\s*repeat after me\\b"
+        },
+        {
+          "id": 19,
+          "name": "The Deadline",
+          "template": "{Thing} changes on {date}. Do {action} before then.",
+          "example": "Your top nine grid crops change the second you post a reel. Fix the covers first.",
+          "on_screen": "BEFORE YOU POST AGAIN",
+          "best_for": "Urgency that is real. Platform changes, seasonal windows, policy updates.",
+          "trap": "Manufactured urgency. One fake deadline and every future one is discounted.",
+          "match": "\\bbefore (?:you|it|they|the)\\b[^.!?]*\\b(?:change|changes|end|ends|close|closes|expires|goes)\\b|\\bchanges on\\b|\\bby 20\\d\\d\\b"
+        },
+        {
+          "id": 20,
+          "name": "Permission",
+          "template": "You do not need {the thing everyone says you need}.",
+          "example": "You do not need a niche. You need one person you can name.",
+          "on_screen": "YOU DON'T NEED A NICHE",
+          "best_for": "Relief. Very high save rate, because it removes a blocker rather than adding a task.",
+          "trap": "Removing the blocker and putting nothing in its place. The second half is the whole video.",
+          "match": "\\byou (?:do not|don'?t|dont) need\\b|\\bstop (?:trying to|worrying about)\\b"
+        },
+        {
+          "id": 21,
+          "name": "Mid-Sentence Start",
+          "template": "{...and that is when {the turn}.}",
+          "example": "...and that is when the client asked for the money back. Three days after approving it.",
+          "on_screen": "HE ASKED FOR A REFUND",
+          "best_for": "Stories. Starting mid-scene makes the viewer feel they arrived late, which is a reason to stay.",
+          "trap": "Never going back to fill in the gap. Deliver the setup by second eight or it reads as a mistake.",
+          "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:and (?:that'?s|that is|then) when|so (?:he|she|they) (?:said|asked))\\b|^\\s*(?:uh|um)\\b"
+        },
+        {
+          "id": 22,
+          "name": "Contrarian Flip",
+          "template": "{Well-known saying, inverted.}",
+          "example": "Nice guys finish first.",
+          "on_screen": "NICE GUYS FINISH FIRST",
+          "best_for": "Comments. The viewer has to stop and check whether they misheard you.",
+          "trap": "Flipping a saying nobody says. The original has to be a reflex, or the inversion is just a sentence.",
+          "match": "^\\s*[A-Za-z][\\w' ]{2,34}\\b(?:finish|finishes|win|wins|lose|loses|beats?|is|are)\\s+(?:first|last|dead|wrong|right|better|overrated|underrated)\\b"
+        },
+        {
+          "id": 23,
+          "name": "The Statistic",
+          "template": "{N}% of {group} {surprising fact}.",
+          "example": "33% of high school graduates never read another book.",
+          "on_screen": "33% NEVER READ AGAIN",
+          "best_for": "Sends. A number a person can repeat at dinner gets sent to somebody.",
+          "trap": "A statistic you cannot source. Say where it came from in the video or do not use it.",
+          "match": "^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+of\\b"
+        },
+        {
+          "id": 24,
+          "name": "The Reveal",
+          "template": "This is the new {thing}.",
+          "example": "This is the new Sony point and shoot, and it fixes the one thing I hated.",
+          "on_screen": "THE NEW ONE",
+          "best_for": "Anything physical or visual. The object is the hook and the words are captions on it.",
+          "trap": "Holding the thing up without saying what it changes. A reveal with no stake is an advert.",
+          "match": "^\\s*(?:so,?\\s+)?(?:this|these|here) (?:is|are)\\s+(?:the\\s+)?(?:new|my new)\\b|^\\s*(?:so,?\\s+)?this (?:new|tiny|little)\\b|^\\s*this \\w+ has (?:the|a)\\b"
+        },
+        {
+          "id": 25,
+          "name": "Someone Else's Result",
+          "template": "There was one {person} who {outcome} in {time}.",
+          "example": "There was one creator who grew a million subscribers in a single month.",
+          "on_screen": "1M SUBS IN ONE MONTH",
+          "best_for": "Proof when the user does not have their own number yet. Third-person is allowed if it is true.",
+          "trap": "No name and no link. An anonymous miracle is a rumour.",
+          "match": "\\bthere (?:was|is) (?:one|a|this)\\b|\\b(?:one|a) (?:guy|girl|creator|student|founder|kid|client|friend) (?:i know |who |that )(?:\\w+ed|grew|made|built|went|took|got|hit)\\b|\\bwe had a new\\b"
+        },
+        {
+          "id": 26,
+          "name": "The Superlative",
+          "template": "The {fastest / biggest / only} {thing} is {the answer}.",
+          "example": "The fastest way to get confident is to build evidence you cannot argue with.",
+          "on_screen": "THE FASTEST WAY",
+          "best_for": "One-claim videos with no story attached. It is the most common shape in the wild and the easiest to write badly.",
+          "trap": "A superlative with a soft answer. If the second half is 'consistency', you have said nothing and the comments will tell you.",
+          "match": "^\\s*(?:the\\s+)?(?:fastest|quickest|best|worst|biggest|greatest|easiest|hardest|only|number one|#1|most important)\\s+\\w+|\\bthe (?:fastest|best|worst|biggest|greatest|only) way to\\b"
+        }
+      ],
+      "classify_order": [
+        1,
+        23,
+        5,
+        4,
+        3,
+        15,
+        20,
+        7,
+        9,
+        26,
+        25,
+        24,
+        18,
+        17,
+        8,
+        6,
+        16,
+        12,
+        10,
+        2,
+        13,
+        19,
+        21,
+        22,
+        11,
+        14
+      ]
+    },
+    "x": {
+      "version": "1.0",
+      "note": "21 hook formulas for X. On X the first line is not the start of the post, it is most of the post: the timeline shows a standard post whole, and a long one only until 'Show more'. So the hook has to be complete on its own, readable in the time it takes a thumb to decide, and specific enough that nobody else could have posted it. Every formula carries a template, a filled example, what it is for, the way it usually gets ruined, and a `match` regex so the same vocabulary can name a hook found in the wild, not only write a new one. Walk them in `classify_order`, most specific first, case-insensitive.",
+      "rules": [
+        "The first line has to work if it is the only line anybody reads. On X it usually is.",
+        "One idea. If the line needs a comma splice, it is two posts.",
+        "Numbers beat adjectives. '$4,200' beats 'a lot of money' every time.",
+        "No label as the hook. 'A thread', 'Hot take', 'Quick one' are packaging. Lead with the thing inside.",
+        "No link, no hashtag and no @ in line 1. A link there is an exit before the post has landed, and a hashtag is a link out of your own post.",
+        "If the hook would work with anybody else's name on it, it is not your hook."
+      ],
+      "hooks": [
+        {
+          "id": 1,
+          "name": "Contrarian Take",
+          "template": "Everyone says {common advice}. {Specific experience} says otherwise.",
+          "example": "Everyone says post three times a day. My best month on here was eight posts.",
+          "best_for": "A point of view. The highest reply rate of the 21, and replies are what X weighs.",
+          "trap": "Being contrarian about something nobody believes. The belief has to be genuinely common, or it is a straw man and the replies will say so.",
+          "match": "\\b(?:unpopular opinion|hot take|controversial|everyone (?:says|thinks|tells you|is wrong)|most people (?:think|believe|say)|stop (?:telling|saying)|is (?:overrated|a lie|dead)|nobody wants to hear)\\b"
+        },
+        {
+          "id": 2,
+          "name": "Number Reveal",
+          "template": "I {did thing} for {N} {days/weeks}. Here's what actually happened.",
+          "example": "I replied to 30 accounts bigger than me every day for 60 days. Here's what it did.",
+          "best_for": "Experiments and challenges. Anything with a countable result.",
+          "trap": "Burying the result. The number that matters goes in line 1 or line 2, not post 7.",
+          "match": "\\bi\\s+(?:\\w+\\s+){0,9}(?:for|in|over)\\s+(?:\\d+|two|three|four|five|six|seven|ten|twelve|thirty|sixty|ninety|a hundred)\\s+(?:straight\\s+)?(?:days?|weeks?|months?|years?)\\b"
+        },
+        {
+          "id": 3,
+          "name": "Cost Confession",
+          "template": "{Specific amount} is what {one mistake} cost me.",
+          "example": "$18,000 is what one missing clause cost me.",
+          "best_for": "Trust, fast. People repost the ones where you look bad.",
+          "trap": "A fake cost. 'It cost me my peace of mind' is not a number and everybody can hear that.",
+          "match": "\\$\\s?\\d[\\d,.]*k?\\s+(?:is|was) what\\b|\\bcost (?:me|us|him|her|them)\\b|\\blost\\b[^.!?\\n]{0,20}\\$\\s?\\d"
+        },
+        {
+          "id": 4,
+          "name": "Before / After",
+          "template": "{Time} ago I {low state}. Today I {high state}. One thing changed.",
+          "example": "A year ago I had 212 followers. Today I have 9,400. I changed one habit.",
+          "best_for": "Proof you have travelled the distance your reader wants to travel.",
+          "trap": "Three-part transformations. Name one lever or nobody believes any of them.",
+          "match": "\\b(?:\\d+|a|one|two|three|six|eighteen) (?:days?|weeks?|months?|years?) ago\\b|\\b(?:last year|this time last year)\\b[^.!?\\n]{0,60}\\b(?:today|now)\\b"
+        },
+        {
+          "id": 5,
+          "name": "The List",
+          "template": "{N} {things} {specific audience} should {do/know}:",
+          "example": "7 prompts I use every single day as a solo founder:",
+          "best_for": "Bookmarks. A list is the post people save to read later, and a bookmark is a signal you can see in your analytics.",
+          "trap": "N above 10. Nobody believes you have 15 good ones, and you do not.",
+          "match": "^\\s*(?:\\d{1,2}|three|four|five|six|seven|eight|nine|ten)\\s+(?:\\w+\\s+){0,2}(?:things|tools|lessons|ways|rules|mistakes|prompts|ideas|habits|books|signs|reasons|questions|steps|skills|apps|accounts|tips|truths|principles|people|sites)\\b"
+        },
+        {
+          "id": 6,
+          "name": "Nobody Tells You",
+          "template": "Nobody tells you {true, specific, slightly uncomfortable thing}.",
+          "example": "Nobody tells you this about growing on X.",
+          "best_for": "Insider knowledge from someone who has done the thing.",
+          "trap": "Following it with something everybody already tells you. The comments will quote it back.",
+          "match": "\\b(?:nobody|no one|no-one) (?:tells|told|talks about|warns|warned|mentions|explains)\\b"
+        },
+        {
+          "id": 7,
+          "name": "The Hottest New",
+          "template": "The hottest new {familiar category} is {unexpected thing}.",
+          "example": "The hottest new marketing hire is a skill file.",
+          "best_for": "Reframing. One sentence, no setup, that makes the reader see a category differently. The most reposted shape on AI Twitter.",
+          "trap": "A reframe that is not true enough to argue with. It has to be defensible, or it is just a slogan.",
+          "match": "\\bthe (?:hottest|best|biggest|fastest|most underrated|most valuable|next) new\\b|\\bis the new\\b"
+        },
+        {
+          "id": 8,
+          "name": "Credential Setup",
+          "template": "I'm {name} and I {built / run / did the thing}. Here's my exact setup.",
+          "example": "I'm Dana and I run a 7-figure agency with 4 people. Here's my exact stack.",
+          "best_for": "When who you are is the reason to read. Works only if the credential is real and specific.",
+          "trap": "A credential that is not one. 'I'm a creator who loves AI' is not a reason to keep reading.",
+          "match": "^\\s*i'?m\\s+[A-Za-z]+,?\\s+(?:and\\s+)?i\\s+\\w+|\\bhere'?s (?:my|the) (?:exact |whole |full )?(?:setup|stack|workflow|process|system|playbook)\\b"
+        },
+        {
+          "id": 9,
+          "name": "Time Anchor",
+          "template": "{Task} used to take me {long time}. It now takes {short time}.",
+          "example": "A client proposal used to take me 5 hours. It now takes 20 minutes.",
+          "best_for": "Automation and tooling posts. The ratio does the persuading.",
+          "trap": "An unbelievable ratio. 5 hours to 20 minutes lands; 5 hours to 5 seconds reads as an ad.",
+          "match": "\\bused to take\\b|\\bnow takes\\b|\\bin (?:under |less than )?\\d+\\s*(?:secs?|seconds|mins?|minutes|hours?)\\b[^.!?\\n]{0,40}\\binstead of\\b"
+        },
+        {
+          "id": 10,
+          "name": "Someone Else's Result",
+          "template": "{A specific person} {did something surprising} with {specific tool/approach}.",
+          "example": "I watched a founder build his whole onboarding flow on a call in 40 minutes.",
+          "best_for": "Borrowed proof, told first-hand. Lower ego than your own result, often more believed.",
+          "trap": "A result you cannot vouch for. If you did not see it, it is a rumour, and a rumour with a number in it is worse.",
+          "match": "\\b(?:my (?:client|friend|dad|mom|brother|sister|cofounder|co-founder|intern)|a (?:guy|friend|founder|client|kid|student|stranger)|i watched)\\b[^.!?\\n]{0,60}\\b(?:made|makes|build|built|builds|replace|grew|hit|quit|sold|raised|shipped|replaced|automated)\\b"
+        },
+        {
+          "id": 11,
+          "name": "The Prediction",
+          "template": "In {timeframe}, {specific change} will {happen}. {Why, in one line}.",
+          "example": "In 18 months, no agency will sell a retainer without a skill file.",
+          "best_for": "Positioning. A dated, falsifiable call people come back to quote.",
+          "trap": "A prediction that cannot be wrong. 'AI will change everything' is not a prediction.",
+          "match": "\\b(?:in (?:\\d+|a few|two|three|five|ten|eighteen) (?:months?|years?)|by (?:20\\d\\d|next year|the end of)|within (?:a|\\d+) (?:years?|months?))\\b[^.!?\\n]{0,80}\\b(?:will|won'?t|is going to|are going to)\\b|\\bmark my words\\b|\\bcalling it\\b"
+        },
+        {
+          "id": 12,
+          "name": "The Command",
+          "template": "{Imperative verb} {specific thing}. {The reason, in one line}.",
+          "example": "Delete the first line of every post you draft. It's almost always throat-clearing.",
+          "best_for": "Teaching in one move. Short, useful, bookmarkable.",
+          "trap": "A command with no reason. 'Stop using ChatGPT.' Why? The reason is the post.",
+          "match": "^\\s*(?:stop|never|don'?t|quit|delete|steal|copy|bookmark|save|read|use|try|send|go|write|build|start|unfollow|mute)\\b"
+        },
+        {
+          "id": 13,
+          "name": "The Statistic",
+          "template": "{Surprising figure} of {group} {do something}. {What it means}.",
+          "example": "3 of my last 40 posts brought in 71% of my new followers.",
+          "best_for": "Authority, when the number is real and you can show where it came from. Your own analytics count.",
+          "trap": "A made-up or unsourced stat. On X somebody will ask for the source in under a minute.",
+          "match": "^\\s*\\d+(?:\\.\\d+)?\\s?%|\\b\\d+(?:\\.\\d+)?\\s?(?:%|percent) of\\b|\\b\\d+ (?:in|out of) (?:every )?\\d+\\b|\\b\\d+(?:\\.\\d+)?\\s?(?:x|times) (?:a|as|more|less|the|what)\\b"
+        },
+        {
+          "id": 14,
+          "name": "The Coinage",
+          "template": "There's a new kind of {activity} I call \"{name}\". {What it is}.",
+          "example": "There's a new kind of job I call \"agent wrangling\". Half my week is it now.",
+          "best_for": "Naming a thing people are already doing without a word for it. When it lands, the name travels further than the post.",
+          "trap": "Naming something that already has a name. The replies will link the Wikipedia page.",
+          "match": "\\bi (?:call|called|'ve been calling|have been calling)\\b|\\bwhat i call\\b|\\ba new kind of\\b|\\bthere'?s a name for\\b"
+        },
+        {
+          "id": 15,
+          "name": "The Launch",
+          "template": "{New thing} just {shipped/launched}. {The one detail that matters}.",
+          "example": "Claude Code just shipped plugins. You can install a whole team's workflow in one command.",
+          "best_for": "News, first. On X being early is worth more than being thorough.",
+          "trap": "Siren emoji and 'BREAKING' on something that is not. It works once.",
+          "match": "^\\s*(?:🚨|breaking|big news|new in\\b|introducing\\b|announcing\\b)|\\bjust (?:shipped|launched|released|dropped|announced|open[- ]sourced)\\b"
+        },
+        {
+          "id": 16,
+          "name": "Thread Promise",
+          "template": "I {spent N hours doing specific thing}. Here's everything I learned:",
+          "example": "I read every post that got 1M+ views in my niche last month. Here's what they had in common:",
+          "best_for": "Threads. The first post sells the whole thread, so it has to promise a specific payoff.",
+          "trap": "'A thread 🧵' as the hook. That is a label. The payoff is the hook.",
+          "match": "🧵|\\bhere'?s (?:everything|what) (?:i|we) (?:learned|found|noticed)\\b|\\b(?:a|this|short|quick|long) thread\\b|:\\s*$"
+        },
+        {
+          "id": 17,
+          "name": "The Regret",
+          "template": "I wasted {time} on {thing}. {What you'd do instead}.",
+          "example": "I wasted two years posting to nobody. Replies would have got me there in six months.",
+          "best_for": "Saving the reader the same mistake. Humility without a price tag on it.",
+          "trap": "A regret that is secretly a brag. 'I wish I'd raised less' reads exactly how it sounds.",
+          "match": "\\b(?:biggest|worst|dumbest|costliest|only) (?:mistake|regret)\\b|\\bi (?:wasted|regret|screwed up|messed up|wish i(?:'d| had))\\b"
+        },
+        {
+          "id": 18,
+          "name": "The Comparison",
+          "template": "{Expensive/known option} vs {cheap/new option}. {Which won and by how much}.",
+          "example": "A $12,000 agency retainer vs a weekend with Claude. The weekend won.",
+          "best_for": "Decisions your audience is actually making.",
+          "trap": "A rigged fight. If the loser is a straw man, nobody learns anything and the loser's fans reply.",
+          "match": "\\bvs\\.?\\b|\\bversus\\b|\\binstead of\\b|\\bbetter than\\b|\\breplaced (?:my|our|a)\\b"
+        },
+        {
+          "id": 19,
+          "name": "Field Report",
+          "template": "I've been {spending time with specific group} lately. {What you noticed that others haven't}.",
+          "example": "I've been sitting in on agency sales calls lately. Nobody asks about price anymore.",
+          "best_for": "Observation from the inside. The post is the noticing.",
+          "trap": "A report with no observation in it. 'Been talking to founders, the vibes are shifting' says nothing.",
+          "match": "\\bi'?ve been (?:\\w+ing)\\b|\\b(?:lately|these days|this week|this month|recently)\\b"
+        },
+        {
+          "id": 20,
+          "name": "The Open Question",
+          "template": "{Specific question only your audience can answer}?",
+          "example": "What's the one $20/month tool you'd cancel last?",
+          "best_for": "Replies. A good question is the cheapest way to fill a thread, and the answers are next week's research.",
+          "trap": "A question anybody could ask. 'Thoughts?' and 'What do you think about AI?' get nothing.",
+          "match": "^[^.!\\n]{8,140}\\?\\s*$"
+        },
+        {
+          "id": 21,
+          "name": "The One-Liner",
+          "template": "{One true, short sentence. No setup.}",
+          "example": "Your first 1,000 followers come from replies, not posts.",
+          "best_for": "Posts that are complete in one line and meant to be quoted. The shape of most of the biggest posts on the platform.",
+          "trap": "A one-liner that is only a vibe. It has to be a claim somebody could disagree with.",
+          "match": "^\\s*(?:\\S+\\s+){2,13}\\S+\\s*$"
+        }
+      ],
+      "classify_order": [
+        3,
+        7,
+        14,
+        8,
+        9,
+        6,
+        5,
+        16,
+        15,
+        2,
+        4,
+        13,
+        11,
+        10,
+        17,
+        1,
+        18,
+        19,
+        12,
+        20,
+        21
+      ]
+    }
+  }
+}

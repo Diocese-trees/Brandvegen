@@ -1,10 +1,10 @@
-# Brandevegen (v1.3c)
+# Brandevegen (v1.4)
 
 **Goal:** Get a job or land a client in 30 days.
 
 **Rule:** 90% hard work, 10% luck.
 
-This is the main repo and carries the latest version (v1.3c). It is mirrored from `Brandvegen-Copy`, the working source for every other build. It holds ready-made downloads for each AI app in `downloads/`, a leaner `SKILL.md`, a follow-up linter and a No-Code Mode for apps that cannot run Python. The Claude build is in `Brandvegen-Claudette`. Older versions are archived, see [docs/VERSIONS.md](docs/VERSIONS.md).
+This is the latest version (v1.4) and the working source for every other build. It adds offline tools for humanizing copy, scoring hooks, checking resumes and cover letters, practicing interviews, tracking client deals, and checking X and Instagram drafts. It also includes code-free manual tables inside both Gemini web bundles in `downloads/`. Brandevegen does **not** write DMs. Older versions are archived, see [docs/VERSIONS.md](docs/VERSIONS.md).
 
 Brandevegen is a 30-day rebranding and outreach guide run through an AI assistant. It helps you list real proof, write short plain-text emails, post useful LinkedIn updates, and check every draft with a local script before you send it.
 

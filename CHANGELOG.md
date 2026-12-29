@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.4 (Dec 2026): offline toolkits, Gemini no-code parity, and strict No-DM policy
+
+All tools below are standard-library Python, run 100% offline with zero network calls, and never write DMs.
+
+### Added
+- **Phase 1 (Core Humanizer, Hook Lab, Beats, Voice):** `scripts/humanize.py` + `references/slop.json` (strips invisible chars, em/en dashes, curly quotes, replaces 81 slop words and 32 phrases while preserving URLs), `scripts/detect.py` (5-check AI panel: Burstiness, Specificity, Slop Density, Fingerprint, Voice), `scripts/hookscore.py` + `references/hooks.json` (68 formulas across LinkedIn, video, and X with dealbreakers), `scripts/beats.py` (timed beat sheets at 165 wpm with loop check), and `templates/voice.md`. New commands: `/humanize`, `/hook`, `/voice`.
+- **Gemini Web Code-Free Parity:** `scripts/build_downloads.py` now auto-generates `NO_CODE_V14_TOOLS.md` straight from `references/slop.json`, `references/hooks.json`, and `references/profile-rubrics.json` inside both Gemini web bundles (exact 10/10 knowledge file cap, `.md`/`.txt` only, zero Python mentions). Every count and score in Gemini web is labeled `(manual check)`.
+- **Phase 2 (Track A Job Toolkit):** `scripts/ats.py` + `references/terms.json` (ATS match scorer + before/after truth trace), `scripts/cover.py` (cover letter checker), `scripts/star.py` + `references/questions.json` (5-point STAR+N interview checker), and offline-safe `scripts/offer.py` (total comp & offer comparator; live HTTP disabled). New commands: `/resume`, `/cover`, `/interview`, `/offer-calc`.
+- **Phase 3 (Track B Closing Toolkit):** `scripts/deals.py` (local JSON pipeline board with do-not-contact suppression), `scripts/coach.py` + `references/objections.json` (honest objection prep), `scripts/proposal.py` (2-3 option proposals), `scripts/winback.py` (one-time quiet-deal check-in), and `scripts/forecast.py` (Commit / weighted Likely / Best case). New commands: `/pipeline`, `/objection`, `/proposal`, `/winback`, `/forecast`.
+- **Phase 4 (Multi-Platform Pack):** `scripts/count.py` (X weighted char counter: URLs = 23, emoji = 2), `scripts/thread.py` (numbered thread splitter), `scripts/caption.py` (Instagram 125-char fold preview), `scripts/swipe.py` (outlier multiple ranker), `scripts/audit.py` (analytics post-mortem with sample size `n`), and `references/profile-rubrics.json` (12-part 100-pt rubrics for LinkedIn, Instagram, and X). New commands: `/x-post`, `/thread`, `/caption`, `/swipe`, `/audit`, `/profile-score`.
+- **Tests:** Added `scripts/test_v14_tools.py` (29 tests) alongside the 68 core checks (97 total passing).
+
+### Changed
+- **Strict No-DM Policy:** Explicitly added "No DM writing" to `SKILL.md`, `COMMANDS.md`, `builds/core.md`, and the Gemini Skill description. Brandevegen never drafts DMs, LinkedIn invite notes, or message requests. LinkedIn engagement uses comment-only plans.
+
 ## v1.3c update (Dec 2026): easier to use
 
 - `COMMANDS.md` rewritten by goal: a 3-command quick start, a plain-language word list, "I want to..." tables and a "not sure which command?" table. Same commands and aliases.

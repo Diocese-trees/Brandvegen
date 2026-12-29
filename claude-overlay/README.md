@@ -1,12 +1,12 @@
-# Brandevegen for Claude
+# Brandevegen for Claude (v1.4)
 
 **Goal:** Get a job or land a client in 30 days.
 
 **Rule:** 90% hard work, 10% luck.
 
-This is the Claude-native build. It installs as a skill, so Claude loads it only when your request matches and reads reference files only when needed. It is generated from the shadow edition in `Brandvegen-Copy`.
+This is the Claude-native build (v1.4). It installs as a skill, so Claude loads it only when your request matches and reads reference files only when needed. It is generated from the working source in `Brandvegen-Copy` and includes all offline toolkits (humanizer, AI panel, hook lab, video beats, Track A job tools, Track B closing tools, multi-platform counters). Brandevegen does **not** write DMs.
 
-Brandevegen is a 30-day rebranding and outreach guide run through an AI assistant. It helps you list real proof, write short plain-text emails, post useful LinkedIn updates, and check every draft with a local script before you send it.
+Brandevegen is a 30-day rebranding and outreach guide built for Claude. It helps you list real proof, write short plain-text emails, post useful LinkedIn updates, and check every draft with a local script before you send it.
 
 Read [DISCLAIMER.md](DISCLAIMER.md) before you start, and see [FAQ.md](FAQ.md) for common questions.
 
