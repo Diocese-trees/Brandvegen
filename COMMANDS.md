@@ -1,4 +1,4 @@
-# Brandevegen Commands (v1.3c)
+# Brandevegen Commands (v1.4)
 
 You do not need to memorize anything. Do any one of these:
 

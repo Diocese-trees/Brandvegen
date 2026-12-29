@@ -44,16 +44,16 @@ Each zip in [`downloads/`](downloads/) has a `README-INSTALL.md` with the exact 
 
 | Your AI | Download | Exact counts |
 | --- | --- | --- |
-| Claude (app, claude.ai, Claude Code) | [brandevegen-claude-v1.3c.skill](downloads/brandevegen-claude-v1.3c.skill) | Yes, terminal in Claude Code |
-| Gemini web Skill (no code) | [brandevegen-gemini-web-skill-v1.3c.zip](downloads/brandevegen-gemini-web-skill-v1.3c.zip) ([steps](downloads/INSTALL-gemini-web-skill.md)) | Manual only |
-| Gemini web Gem (no code) | [brandevegen-gemini-web-v1.3c.zip](downloads/brandevegen-gemini-web-v1.3c.zip) | Manual only |
-| ChatGPT (Custom GPT or Project) | [brandevegen-chatgpt-v1.3c.zip](downloads/brandevegen-chatgpt-v1.3c.zip) | Yes, with Code Interpreter |
-| Google Antigravity | [brandevegen-antigravity-v1.3c.zip](downloads/brandevegen-antigravity-v1.3c.zip) | Yes, terminal |
-| Cursor | [brandevegen-cursor-v1.3c.zip](downloads/brandevegen-cursor-v1.3c.zip) | Yes, terminal |
-| Windsurf | [brandevegen-windsurf-v1.3c.zip](downloads/brandevegen-windsurf-v1.3c.zip) | Yes, terminal |
-| Codex, Cline, Qoder (AGENTS.md) | [brandevegen-agents-md-v1.3c.zip](downloads/brandevegen-agents-md-v1.3c.zip) | Yes, terminal |
-| Local models (Ollama, LM Studio) | [brandevegen-local-llm-v1.3c.zip](downloads/brandevegen-local-llm-v1.3c.zip) | Run the script yourself |
-| Any other chat app | [brandevegen-generic-chat-v1.3c.zip](downloads/brandevegen-generic-chat-v1.3c.zip) | Run the script yourself |
+| Claude (app, claude.ai, Claude Code) | [brandevegen-claude-v1.4.skill](downloads/brandevegen-claude-v1.4.skill) | Yes, terminal in Claude Code |
+| Gemini web Skill (no code) | [brandevegen-gemini-web-skill-v1.4.zip](downloads/brandevegen-gemini-web-skill-v1.4.zip) ([steps](downloads/INSTALL-gemini-web-skill.md)) | Manual only |
+| Gemini web Gem (no code) | [brandevegen-gemini-web-v1.4.zip](downloads/brandevegen-gemini-web-v1.4.zip) | Manual only |
+| ChatGPT (Custom GPT or Project) | [brandevegen-chatgpt-v1.4.zip](downloads/brandevegen-chatgpt-v1.4.zip) | Yes, with Code Interpreter |
+| Google Antigravity | [brandevegen-antigravity-v1.4.zip](downloads/brandevegen-antigravity-v1.4.zip) | Yes, terminal |
+| Cursor | [brandevegen-cursor-v1.4.zip](downloads/brandevegen-cursor-v1.4.zip) | Yes, terminal |
+| Windsurf | [brandevegen-windsurf-v1.4.zip](downloads/brandevegen-windsurf-v1.4.zip) | Yes, terminal |
+| Codex, Cline, Qoder (AGENTS.md) | [brandevegen-agents-md-v1.4.zip](downloads/brandevegen-agents-md-v1.4.zip) | Yes, terminal |
+| Local models (Ollama, LM Studio) | [brandevegen-local-llm-v1.4.zip](downloads/brandevegen-local-llm-v1.4.zip) | Run the script yourself |
+| Any other chat app | [brandevegen-generic-chat-v1.4.zip](downloads/brandevegen-generic-chat-v1.4.zip) | Run the script yourself |
 
 The Claude skill is also published, with its own README, in the `Brandvegen-Claudette` repo.
 

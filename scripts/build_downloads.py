@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import brandevegen_lint as lint  # noqa: E402
 
-VERSION = "v1.3c"
+VERSION = "v1.4"
 FIXED_TIME = (2026, 12, 11, 0, 0, 0)
 LIMITS = {"chatgpt_instructions": 8000, "gem_instructions": 7000, "windsurf_rule": 12000,
           "gem_files": 10, "chatgpt_files": 20}  # Gem chars limit is not documented: 7000 is a safe self-imposed cap.

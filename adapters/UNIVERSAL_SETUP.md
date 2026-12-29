@@ -1,4 +1,4 @@
-# Universal LLM Setup Guide (Brandevegen v1.3c)
+# Universal LLM Setup Guide (Brandevegen v1.4)
 
 Brandevegen is model-agnostic. The fastest route is the ready-made bundle for your AI app in `downloads/` (each has a `README-INSTALL.md`). The notes below cover installing from the raw repo. Chat apps often cannot run Python or take a 9.5k character `SKILL.md`, so the bundles use a compact instruction file and a No-Code Mode (`docs/NO_CODE_MODE.md`).
 
@@ -8,8 +8,8 @@ Brandevegen is model-agnostic. The fastest route is the ready-made bundle for yo
 
 Use the code-free bundles from `Brandvegen-Copy/downloads`. Both contain only `.md` and `.txt` files: no scripts, no executables.
 
-- **As a Skill:** upload `downloads/brandevegen-gemini-web-skill-v1.3c.zip` as it is under Customize, then Skills. Steps: `downloads/INSTALL-gemini-web-skill.md`.
-- **As a Gem:** use `downloads/brandevegen-gemini-web-v1.3c.zip`. Do not paste the full `SKILL.md` into Gem Instructions; the bundle has a compact version.
+- **As a Skill:** upload `downloads/brandevegen-gemini-web-skill-v1.4.zip` as it is under Customize, then Skills. Steps: `downloads/INSTALL-gemini-web-skill.md`.
+- **As a Gem:** use `downloads/brandevegen-gemini-web-v1.4.zip`. Do not paste the full `SKILL.md` into Gem Instructions; the bundle has a compact version.
 - **Do not upload this repo's folder or any repo zip to Gemini.** The repo contains Python scripts (`scripts/*.py`). Gemini checks are manual (No-Code Mode), and the script is not needed.
 
 ## 2. Claude (Skills, Projects, or CLI Agents)
@@ -19,7 +19,7 @@ Use the code-free bundles from `Brandvegen-Copy/downloads`. Both contain only `.
 
 ## 3. ChatGPT (Custom GPT or Projects)
 
-- **Custom GPT:** use `downloads/brandevegen-chatgpt-v1.3c.zip` (instructions under the 8,000 character limit, Code Interpreter for exact counts).
+- **Custom GPT:** use `downloads/brandevegen-chatgpt-v1.4.zip` (instructions under the 8,000 character limit, Code Interpreter for exact counts).
 - **Projects:** Add the same files to Project Files and paste `SKILL.md` into Project Instructions.
 
 ## 4. Coding Agents (Cursor, Windsurf, Qoder, Codex, Cline)
