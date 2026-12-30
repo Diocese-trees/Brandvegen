@@ -169,7 +169,10 @@ def find_banned_terms(text: str):
     lower = text.lower()
     word_hits = [w for w in BANNED_WORDS if re.search(r"\b" + re.escape(w) + r"\b", lower)]
     weak_hits = [w for w in WEAKENER_WORDS if re.search(r"\b" + re.escape(w) + r"\b", lower)]
-    phrase_hits = [p for p in BANNED_PHRASES if re.search(r"\b" + re.escape(p) + r"(?:\b|(?=\?))", lower)]
+    phrase_hits = [
+        p for p in BANNED_PHRASES
+        if re.search(r"\b" + re.escape(p) + (r"\b" if p[-1].isalnum() else r"(?!\w)"), lower)
+    ]
     shape_hits = [label for pat, label in SYNTHETIC_SHAPES if re.search(pat, lower, re.DOTALL)]
     return word_hits, weak_hits, phrase_hits, shape_hits
 
