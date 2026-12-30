@@ -550,6 +550,106 @@
       "find": "it is worth noting that",
       "replace": "note that",
       "family": "connectives"
+    },
+    {
+      "find": "passionate",
+      "replace": "focused on",
+      "family": "adjectives"
+    },
+    {
+      "find": "impactful",
+      "replace": "useful",
+      "family": "adjectives"
+    },
+    {
+      "find": "synergize",
+      "replace": "work together",
+      "family": "verbs"
+    },
+    {
+      "find": "hustle",
+      "replace": "hard work",
+      "family": "buzzwords"
+    },
+    {
+      "find": "crush it",
+      "replace": "do well",
+      "family": "buzzwords"
+    },
+    {
+      "find": "skyrocket",
+      "replace": "grow",
+      "family": "verbs"
+    },
+    {
+      "find": "turnkey",
+      "replace": "ready to use",
+      "family": "adjectives"
+    },
+    {
+      "find": "plug-and-play",
+      "replace": "ready to use",
+      "family": "adjectives"
+    },
+    {
+      "find": "future-proof",
+      "replace": "durable",
+      "family": "adjectives"
+    },
+    {
+      "find": "ai-powered",
+      "replace": "automated",
+      "family": "adjectives"
+    },
+    {
+      "find": "next-gen",
+      "replace": "newer",
+      "family": "adjectives"
+    },
+    {
+      "find": "next-generation",
+      "replace": "newer",
+      "family": "adjectives"
+    },
+    {
+      "find": "results-driven",
+      "replace": "practical",
+      "family": "adjectives"
+    },
+    {
+      "find": "mission-critical",
+      "replace": "key",
+      "family": "adjectives"
+    },
+    {
+      "find": "frictionless",
+      "replace": "smooth",
+      "family": "adjectives"
+    },
+    {
+      "find": "effortless",
+      "replace": "simple",
+      "family": "adjectives"
+    },
+    {
+      "find": "leading-edge",
+      "replace": "modern",
+      "family": "adjectives"
+    },
+    {
+      "find": "state-of-the-art",
+      "replace": "modern",
+      "family": "adjectives"
+    },
+    {
+      "find": "cloud-native",
+      "replace": "cloud",
+      "family": "adjectives"
+    },
+    {
+      "find": "always-on",
+      "replace": "continuous",
+      "family": "adjectives"
     }
   ],
   "phrases": [

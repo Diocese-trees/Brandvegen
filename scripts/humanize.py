@@ -184,6 +184,10 @@ def humanize(text, lex):
     text, inv = pass_invisible(text, lex)
     text, typo = pass_typographic(text, lex)
     text, lexi = pass_lexical(text, lex)
+    # Clean dangling conjunctions or spaces before punctuation left by deleted closers/phrases
+    text = re.sub(r"\s+(?:and|or|but|so)\s*([.!?])", r"\1", text, flags=re.IGNORECASE)
+    text = re.sub(r",\s*([.!?])", r"\1", text)
+    text = re.sub(r"\s+([,.!?])", r"\1", text)
     text = restore_urls(text, urls)
     return text.strip() + "\n", {
         "invisible": inv,

@@ -165,8 +165,9 @@ def yearly(offer):
 
 def render_total(t):
     cur = t["currency"]
-    out = ["%s, %s: %s over %d years (average %s a year)" % (
-        t["company"], t["title"], money(t["total"], cur), len(t["years"]), money(t["average"], cur))]
+    label = ", ".join(x for x in (t["company"], t["title"]) if x)
+    out = ["%s: %s over %d years (average %s a year)" % (
+        label, money(t["total"], cur), len(t["years"]), money(t["average"], cur))]
     out.append("  year        base       bonus      equity     sign-on          TC")
     for r in t["years"]:
         out.append("  %4d  %10s  %10s  %10s  %10s  %10s" % (

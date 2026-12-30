@@ -168,7 +168,7 @@ def analyse(text, premium=False):
             + ("One is in the first line, which hands the reader a way out before the post lands. "
                if in_hook else "")
             + "X says it no longer down-ranks link posts (July 2026). An independent analysis in "
-              "January 2026 still measured fewer views on them. Your own /x-audit will tell you which "
+              "January 2026 still measured fewer views on them. Your own /audit will tell you which "
               "is true for you.")
     else:
         add("PASS", "LINKS", "none")

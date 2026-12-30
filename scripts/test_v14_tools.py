@@ -109,7 +109,7 @@ def main():
         offer_json = tp / "offer.json"
         offer_json.write_text(json.dumps({"company": "Acme", "base": 120000, "bonus_target_pct": 10, "equity": {"grant_value": 80000, "vesting": "even-4"}, "sign_on": 10000}), encoding="utf-8")
         rc, out, err = run_py("offer.py", ["total", str(offer_json)])
-        check("offer.py calculates total compensation offline", rc == 0 and "162,000" in out, (rc, out[:200], err))
+        check("offer.py calculates total compensation offline with clean header", rc == 0 and "162,000" in out and "Acme, :" not in out, (rc, out[:200], err))
 
     rc, out, err = run_py("star.py", ["check", "--text", "At Acme last year our API failed. I needed to cut errors under 1%. I audited logs and I added retries. As a result, errors dropped 80%."])
     check("star.py scores STAR+N answer 5/5", rc == 0 and "STAR 5/5" in out, (rc, out[:200], err))
@@ -131,17 +131,24 @@ def main():
         check("forecast.py calculates Commit & Likely revenue", rc == 0 and "2,000" in out, (rc, out[:200], err))
         rc, out, err = run_py("winback.py", ["--file", str(pf), "list", "--today", "2026-12-29"])
         check("winback.py runs cleanly on pipeline", rc == 0, (rc, out[:200], err))
+        rc, out, err = run_py("coach.py", ["--file", str(pf), "card", "--objection", "price"])
+        check("coach.py returns objection card for 'price'", rc == 0 and len(out.strip()) > 30, (rc, out[:200], err))
+        opts = tp / "options.json"
+        opts.write_text(json.dumps([{"name": "Core Audit", "setup": 1500, "summary": "Top 3 fixes", "includes": ["1-page teardown"], "timeline": "1 week"}]), encoding="utf-8")
+        pres = subprocess.run(
+            [sys.executable, str(SCRIPTS / "proposal.py"), "--file", str(pf), "draft", "--deal", "d1", "--options", str(opts), "--today", "2026-12-29"],
+            cwd=str(tp), capture_output=True, text=True,
+        )
+        prop_file = tp / "closer" / "proposals" / "acme.md"
+        prop_txt = prop_file.read_text(encoding="utf-8") if prop_file.exists() else ""
+        check("proposal.py drafts priced proposal from pipeline deal", pres.returncode == 0 and "Core Audit" in prop_txt and "1,500" in prop_txt, (pres.returncode, pres.stdout, pres.stderr))
 
     obj = json.loads((ROOT / "references" / "objections.json").read_text(encoding="utf-8"))
     check("references/objections.json loads cleanly", isinstance(obj, (dict, list)) and len(obj) > 0)
-    rc, _, _ = run_py("coach.py", ["--help"])
-    check("coach.py --help exits 0", rc == 0)
-    rc, _, _ = run_py("proposal.py", ["--help"])
-    check("proposal.py --help exits 0", rc == 0)
 
     # 10. Phase 4 Multi-Platform Pack: count, thread, caption, swipe, audit, profile-rubrics.json
     rc, out, err = run_py("count.py", ["-"], "Check https://example.com/some/very/long/path/here")
-    check("count.py counts URLs as 23 weighted chars", rc == 0 and "29 / 280" in out, (rc, out[:200], err))
+    check("count.py counts URLs as 23 weighted chars and references /audit", rc == 0 and "29 / 280" in out and "/audit" in out and "/x-audit" not in out, (rc, out[:250], err))
 
     long_draft = ("Sentence one explains the problem clearly. " * 12).strip()
     rc, out, err = run_py("thread.py", ["-", "--number"], long_draft)
@@ -151,9 +158,30 @@ def main():
     rc, out, err = run_py("caption.py", ["-"], cap)
     check("caption.py previews Instagram 125-char fold", rc in (0, 1) and "WHAT THE FEED SHOWS" in out and "First line" in out, (rc, out[:200], err))
 
-    for s in ("swipe.py", "audit.py"):
-        rc, _, _ = run_py(s, ["--help"])
-        check(f"{s} --help exits 0", rc == 0)
+    with tempfile.TemporaryDirectory() as td:
+        tp = Path(td)
+        tsv = tp / "swipe.tsv"
+        rows = ["url\taccount\tname\tdate\tformat\tlines\twords\tviews\tlikes\treplies\treposts\thook\ttext"]
+        for i, v in enumerate((100, 110, 100, 95, 105, 800), 1):
+            rows.append(f"https://x.com/a/status/{i}\tacct1\tAcct\t2026-12-0{i}\ttext\t1\t8\t{v}\t5\t1\t0\tHook {i}\tPost body {i}")
+        tsv.write_text("\n".join(rows) + "\n", encoding="utf-8")
+        rc, out, err = run_py("swipe.py", [str(tsv), "--json"])
+        check("swipe.py ranks outlier post above median", rc == 0 and "800" in out, (rc, out[:200], err))
+
+        csv_f = tp / "analytics.csv"
+        csv_rows = ["Date,Post text,Impressions,Engagements,Likes,Replies,Reposts"]
+        for i in range(6):
+            csv_rows.append(f"2026-12-0{i+1},Sample post {i+1} with 3 facts,{1000 + i*200},{40 + i*10},{25 + i*5},{5 + i},{2 + i}")
+        csv_f.write_text("\n".join(csv_rows) + "\n", encoding="utf-8")
+        rc, out, err = run_py("audit.py", [str(csv_f), "--json"])
+        check("audit.py audits analytics CSV export with JSON output", rc == 0 and len(out) > 40, (rc, out[:200], err))
+
+    # 11. Humanizer polish regression: 'passionate' replaced & trailing 'and.' cleaned
+    polish_in = "I am passionate about building tools and let that sink in."
+    rc, out, err = run_py("humanize.py", ["-", "--json"], polish_in)
+    pdata = json.loads(out) if out.strip().startswith("{") else {}
+    cleaned = pdata.get("text", "")
+    check("humanize replaces 'passionate' and cleans dangling 'and.'", rc == 0 and "passionate" not in cleaned.lower() and "and." not in cleaned.lower(), (rc, cleaned, err))
 
     rubrics = json.loads((ROOT / "references" / "profile-rubrics.json").read_text(encoding="utf-8"))
     check("references/profile-rubrics.json covers linkedin, instagram, x (12 each)", all(len(rubrics["platforms"][p]["items"]) == 12 for p in ("linkedin", "instagram", "x")))
