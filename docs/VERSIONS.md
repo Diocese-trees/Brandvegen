@@ -20,7 +20,7 @@ To look at an old version: `git clone -b archive/v1.3a https://github.com/Dioces
   - Multi-Platform: `count.py`, `thread.py`, `caption.py`, `swipe.py`, `audit.py`, `profile-rubrics.json`.
 - Generated `NO_CODE_V14_TOOLS.md` inside both Gemini web bundles (exact 10/10 knowledge file cap, zero code) so Gemini web replicates every tool via lookup tables and checklists.
 - Added strict **No DM writing** rule across `SKILL.md`, `COMMANDS.md`, and `builds/core.md`.
-- 97 passing tests (29 in `test_v14_tools.py` + 68 in `test_brandevegen.py`).
+- 98 passing tests (30 in `test_v14_tools.py` + 68 in `test_brandevegen.py`).
 
 ## v1.3c (current on Brandvegen & Brandvegen-Claudette)
 

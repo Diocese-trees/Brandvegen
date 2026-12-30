@@ -189,7 +189,7 @@ Every new script uses the Python standard library only, runs offline with zero n
 
 | Version | Branch / Repo | Result | Notes |
 | --- | --- | --- | --- |
-| **v1.4 (current)** | `main` (`Brandvegen-Copy`, `Brandvegen`) | **97 / 97 pass** | 29 v1.4 checks + 68 core checks; 10/10 SHA256 OK; 0/19 scripts with network or shell calls |
+| **v1.4 (current)** | `main` (`Brandvegen-Copy`, `Brandvegen`) | **98 / 98 pass** | 30 v1.4 checks + 68 core checks; 10/10 SHA256 OK; 0/19 scripts with network or shell calls |
 | **v1.3c** | `archive/v1.3c` | **68 / 68 pass** | Per-host downloads, code-free Gemini bundles, linter hardening |
 | **v1.3b** | `archive/v1.3b` | **25 / 25 pass** | Follow-up linter and leaner `SKILL.md` |
 | **v1.3a** | `archive/v1.3a` | **18 / 19 pass** | Historical release; one banned-word flag in old `README.md`, fixed in v1.3b |
