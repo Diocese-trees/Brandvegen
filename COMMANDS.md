@@ -1,4 +1,4 @@
-# Brandevegen Commands (v1.3c)
+# Brandevegen Commands (v1.4)
 
 You do not need to memorize anything. Do any one of these:
 
@@ -62,13 +62,43 @@ The slash is optional. Some apps reserve it, so `start`, `email` and `save` work
 | :--- | :--- | :--- |
 | Check my profile | `/coherence` (`/360brew`) | Whether your headline, About, roles and skills all match your niche keywords. |
 | Write a post | `/post [topic]` (`/linkedin`) | The full process: idea, angle, hook, draft, 12-point review, posting plan. |
-| Plan a short video | `/video [topic]` (`/reel`) | An optional 45 to 60 second vertical video outline. |
+| Score or pick a hook | `/hook` (`/hooks`) | Ranks candidate opening lines 0 to 100 and flags dealbreakers using 68 formulas (LinkedIn, video, X). |
+| Clean AI-sounding copy | `/humanize` (`/human`) | Strips invisible chars, em dashes and slop words, then scores 5 human checks (0 to 100). |
+| Set up my writing voice | `/voice` | A 10-minute `templates/voice.md` guide so drafts sound like you, not a template. |
+| Plan a short video | `/video [topic]` (`/reel`) | An optional 45 to 60 second vertical video outline plus a timed beat sheet. |
 
-### Turn a yes into work
+> **No DM writing:** Brandevegen does not write DMs, LinkedIn invite notes, or message requests. Use `/email` for cold email or `/warm` for public comment engagement.
+
+### Multi-platform content and audits (optional, zero DMs)
+
+| I want to... | Command (alias) | What you get |
+| :--- | :--- | :--- |
+| Check an X post | `/x-post` | Weighted character count (links = 23, emoji = 2) and timeline cutoff preview. |
+| Split a draft into an X thread | `/thread` | Cuts copy cleanly into numbered posts that fit 280 weighted chars. |
+| Check an Instagram caption | `/caption` | Shows the exact first 125 characters before "... more" and flags clutter. |
+| Analyze outlier posts | `/swipe` | Ranks winning posts by multiple over each account's median. |
+| Audit past post analytics | `/audit` | Ranks what actually worked with sample size `n` on every claim. |
+| Score any profile out of 100 | `/profile-score` | 12-part rubric scoring for LinkedIn, Instagram, or X in fix-first order. |
+
+### Track A: Land a job toolkit (zero DMs)
+
+| I want to... | Command (alias) | What you get |
+| :--- | :--- | :--- |
+| Check my resume against a job | `/resume` (`/ats`) | Match score (0 to 100), missing job terms, bullet check, and a truth check against your original resume. |
+| Check a cover letter | `/cover` | Length, greeting, wrong-company check, placeholders, cliches, and proof-number check against your resume. |
+| Practice interview answers | `/interview` (`/star`) | Practice rounds plus a 5-point STAR + Number check and spoken-length estimate. |
+| Compare job offers | `/offer-calc` (`/salary`) | Year-by-year total comp (base, bonus, equity vest, sign-on) and counter notes grounded in cited numbers only. |
+
+### Turn a yes into work (Track B closing toolkit, zero DMs)
 
 | I want to... | Command (alias) | What you get |
 | :--- | :--- | :--- |
 | Handle a "yes" reply | `/close` (`/handoff`) | The free slice to deliver in 24 to 48 hours, a call or interview script, objection answers and, for Track B, a one-page proposal. |
+| Track deals on one board | `/pipeline` (`/deals`) | Local deal board (lead to won), next steps, and strict do-not-contact tracking. |
+| Prep for objections | `/objection` (`/coach`) | Calm, honest answers for price, timing, in-house, and partner objections without fake urgency. |
+| Write a priced proposal | `/proposal` | A 2 to 3 option proposal in the buyer's own words with clear scope and exclusions. |
+| Re-open a quiet deal once | `/winback` | Lists deals worth one polite check-in and blocks opt-outs automatically. |
+| Forecast this month | `/forecast` | Commit, weighted likely, and best-case revenue from your open deals. |
 
 ### Paid ads (Track B, optional)
 

@@ -1,19 +1,19 @@
-# Downloads (v1.3c)
+# Downloads (v1.4)
 
 One bundle per AI host. Each zip has a `README-INSTALL.md` with the steps. Claude users: see the `Brandvegen-Claudette` repo.
 
 | Host | File | Goes in |
 | :--- | :--- | :--- |
-| Claude app, claude.ai and Claude Code | `brandevegen-claude-v1.3c.skill` | Settings, Skills, upload (or `~/.claude/skills/`) |
-| Gemini web Gem (no code) | `brandevegen-gemini-web-v1.3c.zip` | gemini.google.com, Gems |
-| ChatGPT (Custom GPT or Project) | `brandevegen-chatgpt-v1.3c.zip` | chatgpt.com |
-| Gemini web Skill (no code) | `brandevegen-gemini-web-skill-v1.3c.zip` | gemini.google.com, Customize, Skills, Upload |
-| Google Antigravity (skill folder) | `brandevegen-antigravity-v1.3c.zip` | `.agents/skills/brandevegen/` |
-| Cursor | `brandevegen-cursor-v1.3c.zip` | `.cursor/rules/` |
-| Windsurf | `brandevegen-windsurf-v1.3c.zip` | `.windsurf/rules/` |
-| Codex, Cline, Qoder and other AGENTS.md agents | `brandevegen-agents-md-v1.3c.zip` | `AGENTS.md` at the project root |
-| Local LLM (Ollama, LM Studio, Open WebUI) | `brandevegen-local-llm-v1.3c.zip` | system prompt plus attachments |
-| Any other chat app (Perplexity, Grok, Copilot, Le Chat, DeepSeek) | `brandevegen-generic-chat-v1.3c.zip` | paste and attach |
+| Claude app, claude.ai and Claude Code | `brandevegen-claude-v1.4.skill` | Settings, Skills, upload (or `~/.claude/skills/`) |
+| Gemini web Gem (no code) | `brandevegen-gemini-web-v1.4.zip` | gemini.google.com, Gems |
+| ChatGPT (Custom GPT or Project) | `brandevegen-chatgpt-v1.4.zip` | chatgpt.com |
+| Gemini web Skill (no code) | `brandevegen-gemini-web-skill-v1.4.zip` | gemini.google.com, Customize, Skills, Upload |
+| Google Antigravity (skill folder) | `brandevegen-antigravity-v1.4.zip` | `.agents/skills/brandevegen/` |
+| Cursor | `brandevegen-cursor-v1.4.zip` | `.cursor/rules/` |
+| Windsurf | `brandevegen-windsurf-v1.4.zip` | `.windsurf/rules/` |
+| Codex, Cline, Qoder and other AGENTS.md agents | `brandevegen-agents-md-v1.4.zip` | `AGENTS.md` at the project root |
+| Local LLM (Ollama, LM Studio, Open WebUI) | `brandevegen-local-llm-v1.4.zip` | system prompt plus attachments |
+| Any other chat app (Perplexity, Grok, Copilot, Le Chat, DeepSeek) | `brandevegen-generic-chat-v1.4.zip` | paste and attach |
 
 ## Which one do I pick?
 

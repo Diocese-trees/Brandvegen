@@ -1,16 +1,28 @@
 # Versions
 
-Only the latest version, **v1.3c**, lives on `main` in every repo. Older versions are kept as read-only archive branches so nothing is lost. Do not build on them.
+Only the latest version, **v1.4**, lives on `main` in every repo. Older versions are kept as read-only archive branches so nothing is lost. Do not build on them.
 
 | Version | Status | Where to find it |
 | :--- | :--- | :--- |
-| v1.3c (Dec 2026) | **Current** | `main` in `Brandvegen`, `Brandvegen-Copy` and `Brandvegen-Claudette` |
+| v1.4 (Dec 2026) | **Current** | `main` in `Brandvegen`, `Brandvegen-Copy` and `Brandvegen-Claudette` |
+| v1.3c (Dec 2026) | Previous | Check `backup/2026-12-29-b` branches |
 | v1.3b (Dec 2026) | Archived | Branch `archive/v1.3b` in `Brandvegen` |
 | v1.3a (original release) | Archived | Branch `archive/v1.3a` in `Brandvegen` |
 
 To look at an old version: `git clone -b archive/v1.3a https://github.com/Diocese-trees/Brandvegen.git`
 
-## v1.3c (current)
+## v1.4 (current)
+
+- Added 4 offline, zero-dependency toolkits (all with zero DM writing and zero network calls):
+  - Core: `humanize.py`, `detect.py`, `hookscore.py`, `beats.py`, `slop.json`, `hooks.json`, `templates/voice.md`.
+  - Track A (Job): `ats.py`, `cover.py`, `star.py`, offline `offer.py`, `terms.json`, `questions.json`.
+  - Track B (Closing): `deals.py`, `coach.py`, `proposal.py`, `winback.py`, `forecast.py`, `objections.json`.
+  - Multi-Platform: `count.py`, `thread.py`, `caption.py`, `swipe.py`, `audit.py`, `profile-rubrics.json`.
+- Generated `NO_CODE_V14_TOOLS.md` inside both Gemini web bundles (exact 10/10 knowledge file cap, zero code) so Gemini web replicates every tool via lookup tables and checklists.
+- Added strict **No DM writing** rule across `SKILL.md`, `COMMANDS.md`, and `builds/core.md`.
+- 98 passing tests (30 in `test_v14_tools.py` + 68 in `test_brandevegen.py`).
+
+## v1.3c (current on Brandvegen & Brandvegen-Claudette)
 
 - One download per AI host in `downloads/`: Claude, Gemini web (Skill and Gem, no code), ChatGPT, Google Antigravity, Cursor, Windsurf, AGENTS.md agents, local models and any chat app. Each is a generated, checksummed file.
 - No-Code Mode for apps that cannot run Python (`docs/NO_CODE_MODE.md`).

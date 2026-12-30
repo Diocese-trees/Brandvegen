@@ -1,10 +1,10 @@
-# Brandevegen (v1.3c)
+# Brandevegen (v1.4)
 
 **Goal:** Get a job or land a client in 30 days.
 
 **Rule:** 90% hard work, 10% luck.
 
-This is the main repo and carries the latest version (v1.3c). It is mirrored from `Brandvegen-Copy`, the working source for every other build. It holds ready-made downloads for each AI app in `downloads/`, a leaner `SKILL.md`, a follow-up linter and a No-Code Mode for apps that cannot run Python. The Claude build is in `Brandvegen-Claudette`. Older versions are archived, see [docs/VERSIONS.md](docs/VERSIONS.md).
+This is the latest version (v1.4) and the working source for every other build. It adds offline tools for humanizing copy, scoring hooks, checking resumes and cover letters, practicing interviews, tracking client deals, and checking X and Instagram drafts. It also includes code-free manual tables inside both Gemini web bundles in `downloads/`. Brandevegen does **not** write DMs. Older versions are archived, see [docs/VERSIONS.md](docs/VERSIONS.md).
 
 Brandevegen is a 30-day rebranding and outreach guide run through an AI assistant. It helps you list real proof, write short plain-text emails, post useful LinkedIn updates, and check every draft with a local script before you send it.
 
@@ -44,16 +44,16 @@ Each zip in [`downloads/`](downloads/) has a `README-INSTALL.md` with the exact 
 
 | Your AI | Download | Exact counts |
 | --- | --- | --- |
-| Claude (app, claude.ai, Claude Code) | [brandevegen-claude-v1.3c.skill](downloads/brandevegen-claude-v1.3c.skill) | Yes, terminal in Claude Code |
-| Gemini web Skill (no code) | [brandevegen-gemini-web-skill-v1.3c.zip](downloads/brandevegen-gemini-web-skill-v1.3c.zip) ([steps](downloads/INSTALL-gemini-web-skill.md)) | Manual only |
-| Gemini web Gem (no code) | [brandevegen-gemini-web-v1.3c.zip](downloads/brandevegen-gemini-web-v1.3c.zip) | Manual only |
-| ChatGPT (Custom GPT or Project) | [brandevegen-chatgpt-v1.3c.zip](downloads/brandevegen-chatgpt-v1.3c.zip) | Yes, with Code Interpreter |
-| Google Antigravity | [brandevegen-antigravity-v1.3c.zip](downloads/brandevegen-antigravity-v1.3c.zip) | Yes, terminal |
-| Cursor | [brandevegen-cursor-v1.3c.zip](downloads/brandevegen-cursor-v1.3c.zip) | Yes, terminal |
-| Windsurf | [brandevegen-windsurf-v1.3c.zip](downloads/brandevegen-windsurf-v1.3c.zip) | Yes, terminal |
-| Codex, Cline, Qoder (AGENTS.md) | [brandevegen-agents-md-v1.3c.zip](downloads/brandevegen-agents-md-v1.3c.zip) | Yes, terminal |
-| Local models (Ollama, LM Studio) | [brandevegen-local-llm-v1.3c.zip](downloads/brandevegen-local-llm-v1.3c.zip) | Run the script yourself |
-| Any other chat app | [brandevegen-generic-chat-v1.3c.zip](downloads/brandevegen-generic-chat-v1.3c.zip) | Run the script yourself |
+| Claude (app, claude.ai, Claude Code) | [brandevegen-claude-v1.4.skill](downloads/brandevegen-claude-v1.4.skill) | Yes, terminal in Claude Code |
+| Gemini web Skill (no code) | [brandevegen-gemini-web-skill-v1.4.zip](downloads/brandevegen-gemini-web-skill-v1.4.zip) ([steps](downloads/INSTALL-gemini-web-skill.md)) | Manual only |
+| Gemini web Gem (no code) | [brandevegen-gemini-web-v1.4.zip](downloads/brandevegen-gemini-web-v1.4.zip) | Manual only |
+| ChatGPT (Custom GPT or Project) | [brandevegen-chatgpt-v1.4.zip](downloads/brandevegen-chatgpt-v1.4.zip) | Yes, with Code Interpreter |
+| Google Antigravity | [brandevegen-antigravity-v1.4.zip](downloads/brandevegen-antigravity-v1.4.zip) | Yes, terminal |
+| Cursor | [brandevegen-cursor-v1.4.zip](downloads/brandevegen-cursor-v1.4.zip) | Yes, terminal |
+| Windsurf | [brandevegen-windsurf-v1.4.zip](downloads/brandevegen-windsurf-v1.4.zip) | Yes, terminal |
+| Codex, Cline, Qoder (AGENTS.md) | [brandevegen-agents-md-v1.4.zip](downloads/brandevegen-agents-md-v1.4.zip) | Yes, terminal |
+| Local models (Ollama, LM Studio) | [brandevegen-local-llm-v1.4.zip](downloads/brandevegen-local-llm-v1.4.zip) | Run the script yourself |
+| Any other chat app | [brandevegen-generic-chat-v1.4.zip](downloads/brandevegen-generic-chat-v1.4.zip) | Run the script yourself |
 
 The Claude skill is also published, with its own README, in the `Brandvegen-Claudette` repo.
 
@@ -173,9 +173,31 @@ python scripts/brandevegen_lint.py state memory/state.json
 
 Use `-` in place of the file name to read from stdin. Cold email limits: 74 to 80 words for Email 1 (under 90 max), no links or attachments until they reply, and no dashes, bold or bullets.
 
+## What is new in v1.4
+
+Every new script uses the Python standard library only, runs offline with zero network calls, and never writes DMs. Gemini web bundles include code-free manual lookup tables (`NO_CODE_V14_TOOLS.md`) for the same checks.
+
+| Area | Tools & data | Commands |
+| --- | --- | --- |
+| **Humanizer & AI panel** | `humanize.py`, `detect.py`, `slop.json`, `templates/voice.md` | `/humanize`, `/voice` |
+| **Hook Lab & video pacing** | `hookscore.py`, `hooks.json` (68 formulas), `beats.py` | `/hook`, `/video` |
+| **Track A: Get a job** | `ats.py`, `terms.json`, `cover.py`, `star.py`, `questions.json`, offline `offer.py` | `/resume`, `/cover`, `/interview`, `/offer-calc` |
+| **Track B: Land a client** | `deals.py`, `coach.py`, `objections.json`, `proposal.py`, `winback.py`, `forecast.py` | `/pipeline`, `/objection`, `/proposal`, `/winback`, `/forecast` |
+| **Multi-platform pack** | `count.py`, `thread.py`, `caption.py`, `swipe.py`, `audit.py`, `profile-rubrics.json` | `/x-post`, `/thread`, `/caption`, `/swipe`, `/audit`, `/profile-score` |
+
+## Test status across all versions
+
+| Version | Branch / Repo | Result | Notes |
+| --- | --- | --- | --- |
+| **v1.4 (current)** | `main` (`Brandvegen-Copy`, `Brandvegen`) | **98 / 98 pass** | 30 v1.4 checks + 68 core checks; 10/10 SHA256 OK; 0/19 scripts with network or shell calls |
+| **v1.3c** | `archive/v1.3c` | **68 / 68 pass** | Per-host downloads, code-free Gemini bundles, linter hardening |
+| **v1.3b** | `archive/v1.3b` | **25 / 25 pass** | Follow-up linter and leaner `SKILL.md` |
+| **v1.3a** | `archive/v1.3a` | **18 / 19 pass** | Historical release; one banned-word flag in old `README.md`, fixed in v1.3b |
+
 ## Core rules
 
 - **Real facts only.** Never invent numbers, client wins, quotes or fake urgency.
+- **No DM writing.** Brandevegen does not draft DMs, LinkedIn invite notes or message requests.
 - **Short cold emails.** Plain text, one pain, one proof, one low-friction ask.
 - **Simple follow-ups.** 3 to 4 follow-ups every other working day in the same thread, ending with a short referral line.
 - **Plain language.** Cut stiff buzzwords and hype. The linter flags them.

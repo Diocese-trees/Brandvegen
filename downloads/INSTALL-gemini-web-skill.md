@@ -1,10 +1,10 @@
-# Brandevegen Skill for Gemini web (v1.3c)
+# Brandevegen Skill for Gemini web (v1.4)
 
 A real Gemini Skill with no code: `SKILL.md`, reference text files and one template. No scripts, no code files, no Python.
 
 ## Install
 
-1. Download `brandevegen-gemini-web-skill-v1.3c.zip`. Do not unzip it. `SKILL.md` is at the top of the zip, which is what Gemini needs.
+1. Download `brandevegen-gemini-web-skill-v1.4.zip`. Do not unzip it. `SKILL.md` is at the top of the zip, which is what Gemini needs.
 2. Open gemini.google.com, click **Customize** in the sidebar (under **More** if you do not see it), then **Skills**.
 3. Click **Create**, then **Upload**, choose the zip, and click **Upload**.
 4. Review the name (`brandevegen`) and description, then click **Create**.
