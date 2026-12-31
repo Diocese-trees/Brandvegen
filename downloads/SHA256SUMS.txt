@@ -7,4 +7,4 @@ b1bca90709cdb42b79c20c5bbf59be00237f69ac3b7399d43e27b533f407e1fe  brandevegen-wi
 fe3fea0a70076637c89cbb9e6d3c1df5b792a74c340b8828bce4482440eef4b6  brandevegen-agents-md-v1.4.zip
 a2cd4002636f944c1def48e797ca209341ef51bccebd0cc4d990527e0588bb72  brandevegen-local-llm-v1.4.zip
 fff3f13db10a4681d9f524990a5665fbccd3181d5d55e8f021d8e82fe97f26a8  brandevegen-generic-chat-v1.4.zip
-9d1d934f9f9bef170c5898dd976419f03a9f0d69513289f8061370e95c40e52b  brandevegen-claude-v1.4.skill
+0fa330388ec8f40f233572d76cf5ffa4d0aed9223b606a7c87aba987e1dbb6a3  brandevegen-claude-v1.4.skill

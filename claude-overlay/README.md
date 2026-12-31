@@ -179,7 +179,7 @@ brandevegen/            # repo root
 └── brandevegen/        # the skill folder you install
     ├── SKILL.md
     ├── scripts/        # brandevegen_lint.py
-    ├── references/     # commands, playbooks, templates, source PDFs
+    ├── references/     # commands, templates, Markdown playbooks (no heavy PDFs)
     ├── assets/         # state.json, MEMORY_TEMPLATE.md
     └── evals/          # trigger-queries.json
 ```
