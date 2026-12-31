@@ -1,3 +1,5 @@
+<img src="assets/brandvegen-logo.jpeg" alt="Brandevegen logo" width="160" />
+
 # Brandevegen (v1.4)
 
 **Goal:** Get a job or land a client in 30 days.

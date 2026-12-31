@@ -314,6 +314,18 @@ Alex
     rc, out, _ = run_cli(["state", "-"], stdin_text=json.dumps(bad_state))
     check("state validator catches >=2% bounce & >=0.3% spam", rc == 1 and len(out.get("issues", [])) == 2, out)
 
+    # 16. Regression (Issue #1): banned phrase ending in '?' ("any thoughts?") is flagged
+    for sample in (
+        "Subject: reply rates\n\nHey Sarah,\n\nI sent a short rewrite for your page. Any thoughts?",
+        "Subject: reply rates\n\nHey Sarah,\n\nI sent a short rewrite. Any thoughts?\n\nBest,\nAlex [alex.com]",
+    ):
+        rc, out, _ = run_cli(["email", "-"], stdin_text=sample)
+        check(
+            "email flags banned phrase 'any thoughts?' (Issue #1)",
+            rc == 1 and any("any thoughts?" in i.lower() for i in out.get("issues", [])),
+            out.get("issues"),
+        )
+
     print(f"\nSUMMARY: {passed} passed, {failed} failed.")
     sys.exit(0 if failed == 0 else 1)
 
