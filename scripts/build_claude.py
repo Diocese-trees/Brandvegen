@@ -49,7 +49,8 @@ def main():
     for src in [*(f for f in ROOT.glob("docs/*.md") if f.name not in ("MAINTENANCE.md", "VERSIONS.md")),
                 ROOT / "templates" / "working-templates.md",
                 ROOT / "templates" / "voice.md",
-                ROOT / "COMMANDS.md", *ROOT.glob("references/*")]:
+                ROOT / "COMMANDS.md",
+                *(f for f in ROOT.glob("references/*") if f.is_file() and f.suffix.lower() != ".pdf")]:
         shutil.copy(src, skill / "references" / src.name)
     for name in ("state.json", "MEMORY_TEMPLATE.md"):
         shutil.copy(ROOT / "memory" / name, skill / "assets" / name)

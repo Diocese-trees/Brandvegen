@@ -46,7 +46,7 @@ Each zip in [`downloads/`](downloads/) has a `README-INSTALL.md` with the exact 
 
 | Your AI | Download | Exact counts |
 | --- | --- | --- |
-| Claude (app, claude.ai, Claude Code) | [brandevegen-claude-v1.4.skill](downloads/brandevegen-claude-v1.4.skill) | Yes, terminal in Claude Code |
+| Claude (app, claude.ai, Claude Code) | [brandevegen-claude-v1.4.skill](downloads/brandevegen-claude-v1.4.skill) (`218 KB`, Markdown playbooks) | Yes, terminal in Claude Code |
 | Gemini web Skill (no code) | [brandevegen-gemini-web-skill-v1.4.zip](downloads/brandevegen-gemini-web-skill-v1.4.zip) ([steps](downloads/INSTALL-gemini-web-skill.md)) | Manual only |
 | Gemini web Gem (no code) | [brandevegen-gemini-web-v1.4.zip](downloads/brandevegen-gemini-web-v1.4.zip) | Manual only |
 | ChatGPT (Custom GPT or Project) | [brandevegen-chatgpt-v1.4.zip](downloads/brandevegen-chatgpt-v1.4.zip) | Yes, with Code Interpreter |
@@ -236,4 +236,4 @@ Brandevegen is created on documents built by Muhammad Ali in partnership with To
 
 Brandevegen was curated, named, titled and built by Abdul Hadi using Gemini, Grit, Claude, Delphi and Advegen's data.
 
-It draws on the Advegen playbooks: 30-Day Brand Building Method, Cold Email Copy Playbook, LinkedIn Content Execution Playbook and Copywriting Playbook (PDFs in `references/`). Not affiliated with LinkedIn, Google, Meta, Microsoft, OpenAI or Anthropic.
+It draws on the Advegen playbooks: 30-Day Brand Building Method, Cold Email Copy Playbook, LinkedIn Content Execution Playbook and Copywriting Playbook (PDFs and Markdown versions in `references/`). Not affiliated with LinkedIn, Google, Meta, Microsoft, OpenAI or Anthropic.
