@@ -12,7 +12,6 @@ Zips are reproducible (fixed timestamps, sorted entries) so unchanged builds pro
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
 import tempfile

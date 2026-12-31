@@ -37,13 +37,32 @@ import statistics
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "x-post"))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+HOOKS_PATH = os.path.join(HERE, "..", "references", "hooks.json")
 try:
     import hookscore                                    # noqa: E402
-    HOOKS = {h["id"]: h for h in json.load(open(os.path.join(HERE, "..", "x-post", "hooks.json"),
-                                                  encoding="utf-8"))["hooks"]}
-except Exception:                                       # x-viral copied on its own
-    hookscore, HOOKS = None, {}
+except Exception:
+    hookscore = None
+try:
+    with open(HOOKS_PATH, encoding="utf-8") as fh:
+        _raw_hooks = json.load(fh)
+    _x_hooks = _raw_hooks.get("platforms", {}).get("x", _raw_hooks)
+    HOOKS = {h["id"]: h for h in _x_hooks.get("hooks", [])}
+    _CLASSIFY_RES = [
+        (hid, re.compile(HOOKS[hid]["match"], re.IGNORECASE))
+        for hid in _x_hooks.get("classify_order", [])
+        if hid in HOOKS and HOOKS[hid].get("match")
+    ]
+except Exception:
+    HOOKS, _CLASSIFY_RES = {}, []
+
+
+def _classify_hook(line):
+    for hid, rx in _CLASSIFY_RES:
+        if rx.search(line):
+            return hid, HOOKS[hid]["name"]
+    return None, "unclassified"
 
 LIST_LINE = re.compile(r"^\s*(?:\d{1,2}[.)]|[-•*→>]|[\U0001F300-\U0001FAFF✅➡✔])\s*\S")
 
@@ -58,7 +77,11 @@ def num(v):
 
 
 def read_rows(path):
-    raw = sys.stdin.read() if path == "-" else open(path, encoding="utf-8").read()
+    if path == "-":
+        raw = sys.stdin.read()
+    else:
+        with open(path, encoding="utf-8") as fh:
+            raw = fh.read()
     lines = [l for l in raw.splitlines() if l.strip() and not l.lstrip().startswith("#")]
     if not lines:
         return []
@@ -129,12 +152,8 @@ def analyse(rows, min_posts):
             r["baseline"] = b
             r["outlier"] = round(r["metric"] / b, 2) if b else None
             r["hook_line"] = hook_of(r)
-            if hookscore:
-                p = hookscore.score_payload(r["hook_line"])
-                r["formula_id"], r["formula"] = p["formula_id"], p["formula"]
-                r["hook_score"] = p["score"]
-            else:
-                r["formula_id"], r["formula"], r["hook_score"] = None, "unclassified", None
+            r["formula_id"], r["formula"] = _classify_hook(r["hook_line"])
+            r["hook_score"] = round(hookscore.run(r["hook_line"])[1], 1) if hookscore else None
             r["structure"] = structure_of(r)
             r["format"] = r.get("format") or "text"
             r["reply_ratio"] = (round(r["replies"] / r["likes"], 3)
@@ -246,8 +265,8 @@ def main():
         print(f"every account had fewer than {args.min_posts} posts. Collect each account's last "
               "10-15 posts, in order, and run it again.", file=sys.stderr)
         sys.exit(2)
-    if hookscore is None:
-        print("note: ../x-post/hookscore.py not found, formulas not named.", file=sys.stderr)
+    if not HOOKS:
+        print("note: ../references/hooks.json not found, formulas not named.", file=sys.stderr)
     if args.json:
         print(json.dumps(a, indent=2, ensure_ascii=False, default=str))
     else:
@@ -255,7 +274,8 @@ def main():
     if args.out:
         path = os.path.expanduser(args.out)
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-        open(path, "w", encoding="utf-8").write(to_markdown(a))
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(to_markdown(a))
         print(f"wrote {path}", file=sys.stderr)
 
 

@@ -163,10 +163,18 @@ def main():
         tsv = tp / "swipe.tsv"
         rows = ["url\taccount\tname\tdate\tformat\tlines\twords\tviews\tlikes\treplies\treposts\thook\ttext"]
         for i, v in enumerate((100, 110, 100, 95, 105, 800), 1):
-            rows.append(f"https://x.com/a/status/{i}\tacct1\tAcct\t2026-12-0{i}\ttext\t1\t8\t{v}\t5\t1\t0\tHook {i}\tPost body {i}")
+            hook_txt = "Everyone says post daily. My best month was 8 posts." if i == 6 else f"Hook {i}"
+            rows.append(f"https://x.com/a/status/{i}\tacct1\tAcct\t2026-12-0{i}\ttext\t1\t8\t{v}\t5\t1\t0\t{hook_txt}\tPost body {i}")
         tsv.write_text("\n".join(rows) + "\n", encoding="utf-8")
         rc, out, err = run_py("swipe.py", [str(tsv), "--json"])
+        sw = json.loads(out) if rc == 0 and out.strip().startswith("{") else {}
+        top_post = (sw.get("posts") or [{}])[0]
         check("swipe.py ranks outlier post above median", rc == 0 and "800" in out, (rc, out[:200], err))
+        check(
+            "swipe.py classifies hook formula via references/hooks.json and scores it",
+            rc == 0 and top_post.get("formula") == "Contrarian Take" and isinstance(top_post.get("hook_score"), (int, float)),
+            (rc, top_post, err),
+        )
 
         csv_f = tp / "analytics.csv"
         csv_rows = ["Date,Post text,Impressions,Engagements,Likes,Replies,Reposts"]

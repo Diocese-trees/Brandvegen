@@ -18,6 +18,7 @@ Subcommands (use "-" as file path to read from stdin):
 import argparse
 import difflib
 import json
+import math
 import os
 import re
 import sys
@@ -165,21 +166,45 @@ def load_json_object(raw: str):
     return data
 
 
+# Precompiled regexes (built once at import instead of per call)
+WORD_RE = re.compile(r"\b[\w'-]+\b")
+BOLD_RE = re.compile(r"\*\*.*?\*\*")
+BRACKETED_DOMAIN_RE = re.compile(r"\[[a-z0-9.-]+\.[a-z]{2,}\]", re.IGNORECASE)
+PLACEHOLDER_RE = re.compile(r"\[[^\]]+\]")
+FIRST_SENTENCE_RE = re.compile(r"(?<!\d)[.?!](?:\s+|$)")
+WS_RE = re.compile(r"\s+")
+_BANNED_WORD_RES = [(w, re.compile(r"\b" + re.escape(w) + r"\b")) for w in BANNED_WORDS]
+_WEAKENER_WORD_RES = [(w, re.compile(r"\b" + re.escape(w) + r"\b")) for w in WEAKENER_WORDS]
+_BANNED_PHRASE_RES = [
+    (p, re.compile(r"\b" + re.escape(p) + (r"\b" if p[-1].isalnum() else r"(?!\w)")))
+    for p in BANNED_PHRASES
+]
+_SYNTHETIC_SHAPE_RES = [(re.compile(pat, re.DOTALL), label) for pat, label in SYNTHETIC_SHAPES]
+
+
 def find_banned_terms(text: str):
     lower = text.lower()
-    word_hits = [w for w in BANNED_WORDS if re.search(r"\b" + re.escape(w) + r"\b", lower)]
-    weak_hits = [w for w in WEAKENER_WORDS if re.search(r"\b" + re.escape(w) + r"\b", lower)]
-    phrase_hits = [
-        p for p in BANNED_PHRASES
-        if re.search(r"\b" + re.escape(p) + (r"\b" if p[-1].isalnum() else r"(?!\w)"), lower)
-    ]
-    shape_hits = [label for pat, label in SYNTHETIC_SHAPES if re.search(pat, lower, re.DOTALL)]
+    word_hits = [w for w, rx in _BANNED_WORD_RES if rx.search(lower)]
+    weak_hits = [w for w, rx in _WEAKENER_WORD_RES if rx.search(lower)]
+    phrase_hits = [p for p, rx in _BANNED_PHRASE_RES if rx.search(lower)]
+    shape_hits = [label for rx, label in _SYNTHETIC_SHAPE_RES if rx.search(lower)]
     return word_hits, weak_hits, phrase_hits, shape_hits
+
+
+def _append_banned_findings(text: str, issues: list, warnings: list):
+    word_hits, weak_hits, phrase_hits, shape_hits = find_banned_terms(text)
+    if word_hits:
+        issues.append(f"Banned AI words found: {', '.join(word_hits)}")
+    if weak_hits:
+        warnings.append(f"Weakener words found (consider cutting): {', '.join(weak_hits)}")
+    if phrase_hits:
+        issues.append(f"Banned phrases found: {', '.join(phrase_hits)}")
+    issues.extend(shape_hits)
 
 
 def find_unbracketed_urls(text: str):
     # Remove properly bracketed plain-text signature domains like [northgate.com]
-    cleaned = re.sub(r"\[[a-z0-9.-]+\.[a-z]{2,}\]", "", text, flags=re.IGNORECASE)
+    cleaned = BRACKETED_DOMAIN_RE.sub("", text)
     return BARE_URL_RE.findall(cleaned)
 
 
@@ -218,7 +243,7 @@ def split_first_sentence(text: str) -> str:
     if not text:
         return ""
     # Split on sentence-ending punctuation followed by whitespace/EOL (avoid splitting decimals like 1.2%)
-    m = re.search(r"(?<!\d)[.?!](?:\s+|$)", text)
+    m = FIRST_SENTENCE_RE.search(text)
     if m:
         return text[: m.end()].strip()
     return text.splitlines()[0].strip()
@@ -238,7 +263,7 @@ def lint_email(text: str):
         }
 
     subject, body_text, post_greeting, ps_lines = extract_email_parts(text)
-    words = re.findall(r"\b[\w'-]+\b", body_text)
+    words = WORD_RE.findall(body_text)
     word_count = len(words)
 
     issues = []
@@ -263,21 +288,13 @@ def lint_email(text: str):
         warnings.append(f"Email body is {word_count} words (sweet spot is 74-80; ceiling <90).")
 
     first_sentence = split_first_sentence(post_greeting)
-    first_sentence_words = len(re.findall(r"\b[\w'-]+\b", first_sentence))
+    first_sentence_words = len(WORD_RE.findall(first_sentence))
     if first_sentence_words > 15:
         warnings.append(
             f"Opening sentence is {first_sentence_words} words (target <15 words for one-breath readability)."
         )
 
-    word_hits, weak_hits, phrase_hits, shape_hits = find_banned_terms(text)
-    if word_hits:
-        issues.append(f"Banned AI words found: {', '.join(word_hits)}")
-    if weak_hits:
-        warnings.append(f"Weakener words found (consider cutting): {', '.join(weak_hits)}")
-    if phrase_hits:
-        issues.append(f"Banned phrases found: {', '.join(phrase_hits)}")
-    for sh in shape_hits:
-        issues.append(sh)
+    _append_banned_findings(text, issues, warnings)
 
     if "\u2014" in text or "\u2013" in text:
         issues.append("Contains em-dash or en-dash (plain text only).")
@@ -290,11 +307,12 @@ def lint_email(text: str):
         issues.append("Contains markdown bold or bullet formatting (plain text only).")
     if ps_lines and re.search(r"\bstop\b", " ".join(ps_lines).lower()):
         issues.append("P.S. opt-out uses spam-trigger word 'stop' (use 'nope' instead).")
-    if body_text.count("?") >= 2:
-        warnings.append(f"Body contains {body_text.count('?')} question marks (avoid stacking 2+ questions).")
+    q_count = body_text.count("?")
+    if q_count >= 2:
+        warnings.append(f"Body contains {q_count} question marks (avoid stacking 2+ questions).")
     if not re.search(r"reply\s+(with\s+)?[\"'\u201c]?yes", text, re.IGNORECASE):
         warnings.append('No low-friction ask found (expected: Reply with "yes").')
-    if not re.search(r"\[[a-z0-9.-]+\.[a-z]{2,}\]", text, re.IGNORECASE):
+    if not BRACKETED_DOMAIN_RE.search(text):
         warnings.append("No [domain.com] signature found (plain-text bracketed domain replaces links).")
     if not re.search(r"\bnope\b", text, re.IGNORECASE):
         warnings.append('No "nope" opt-out line found.')
@@ -306,7 +324,7 @@ def lint_email(text: str):
         "body_word_count": word_count,
         "first_sentence_words": first_sentence_words,
         "ps_line_count": len(ps_lines),
-        "first_150_chars_preview": re.sub(r"\s+", " ", post_greeting)[:150],
+        "first_150_chars_preview": WS_RE.sub(" ", post_greeting)[:150],
         "issues": issues,
         "warnings": warnings,
     }
@@ -318,20 +336,13 @@ def lint_followup(text: str, final: bool = False):
         return {"mode": "followup", "status": "FAIL", "body_word_count": 0,
                 "issues": ["Input follow-up is empty."], "warnings": []}
     subject, body_text, _, ps_lines = extract_email_parts(text)
-    wc = len(re.findall(r"\b[\w'-]+\b", body_text))
+    wc = len(WORD_RE.findall(body_text))
     issues, warnings = [], []
     if subject is not None:
         warnings.append("Follow-ups reply in the same thread; drop the Subject line.")
     if wc >= 74:
         issues.append(f"Follow-up is {wc} words (must be shorter than Email 1, under 74).")
-    word_hits, weak_hits, phrase_hits, shape_hits = find_banned_terms(text)
-    if word_hits:
-        issues.append(f"Banned AI words found: {', '.join(word_hits)}")
-    if phrase_hits:
-        issues.append(f"Banned phrases found: {', '.join(phrase_hits)}")
-    issues.extend(shape_hits)
-    if weak_hits:
-        warnings.append(f"Weakener words found (consider cutting): {', '.join(weak_hits)}")
+    _append_banned_findings(text, issues, warnings)
     if "\u2014" in text or "\u2013" in text:
         issues.append("Contains em-dash or en-dash (plain text only).")
     if "!" in body_text:
@@ -357,7 +368,7 @@ def lint_ai_summary(text: str):
         }
 
     subject, body_text, post_greeting, _ = extract_email_parts(text)
-    lead_150 = re.sub(r"\s+", " ", post_greeting)[:150].strip()
+    lead_150 = WS_RE.sub(" ", post_greeting)[:150].strip()
     issues = []
     warnings = []
 
@@ -410,22 +421,14 @@ def lint_linkedin(text: str):
     issues = []
     warnings = []
 
-    word_hits, weak_hits, phrase_hits, shape_hits = find_banned_terms(text)
-    if word_hits:
-        issues.append(f"Banned AI words found: {', '.join(word_hits)}")
-    if weak_hits:
-        warnings.append(f"Weakener words found (consider cutting): {', '.join(weak_hits)}")
-    if phrase_hits:
-        issues.append(f"Banned phrases found: {', '.join(phrase_hits)}")
-    for sh in shape_hits:
-        issues.append(sh)
+    _append_banned_findings(text, issues, warnings)
 
     if "\u2014" in text or "\u2013" in text or " - " in text:
         issues.append("Contains dashes/hyphens as punctuation (banned in LinkedIn post body).")
     elif re.search(r"\w-\w", text):
         warnings.append("Contains hyphenated compound word(s); strict LinkedIn Playbook prefers removing all hyphens.")
 
-    if re.search(r"\*\*.*?\*\*", text):
+    if BOLD_RE.search(text):
         issues.append("Contains bold formatting (banned in LinkedIn post body).")
     if re.search(r"^[\s]*[-*\u2022]\s", text, re.MULTILINE):
         issues.append("Contains bullet points (banned in LinkedIn post body).")
@@ -433,7 +436,7 @@ def lint_linkedin(text: str):
     if url_hits:
         issues.append(f"Contains external link in post body ({', '.join(url_hits)}). Move links to first comment at +20 mins.")
 
-    words = re.findall(r"\b[\w'-]+\b", text)
+    words = WORD_RE.findall(text)
     return {
         "mode": "linkedin_post",
         "status": "PASS" if not issues else "FAIL",
@@ -469,7 +472,7 @@ def lint_carousel(data: dict):
             report.append({"slide": idx, "role": "invalid", "words": 0, "ok": False, "notes": ["empty slide"]})
             continue
 
-        wc = len(re.findall(r"\b[\w'-]+\b", slide_text))
+        wc = len(WORD_RE.findall(slide_text))
         if idx == 1:
             role, lo, hi = "cover", 15, 25
         elif idx == total:
@@ -480,7 +483,7 @@ def lint_carousel(data: dict):
         ok = lo <= wc <= hi
         word_hits, _, phrase_hits, shape_hits = find_banned_terms(slide_text)
         url_hits = find_unbracketed_urls(slide_text)
-        has_bold = bool(re.search(r"\*\*.*?\*\*", slide_text))
+        has_bold = bool(BOLD_RE.search(slide_text))
         has_dash = ("\u2014" in slide_text or "\u2013" in slide_text or " - " in slide_text)
 
         slide_issues = []
@@ -550,8 +553,9 @@ def lint_coherence(post_text: str, state_data: dict):
 
     opening_lines = " ".join([l.strip() for l in post_text.strip().splitlines() if l.strip()][:2])
 
-    matched = [k for k in keywords if keyword_present(k, post_text)]
-    missing = [k for k in keywords if not keyword_present(k, post_text)]
+    matched, missing = [], []
+    for k in keywords:
+        (matched if keyword_present(k, post_text) else missing).append(k)
     plain_topic_opening = any(keyword_present(k, opening_lines) for k in keywords)
 
     if len(matched) == 0:
@@ -599,7 +603,7 @@ def lint_google_rsa(data: dict):
         if len(h_str) > 30:
             h_issues.append(f"exceeds 30 chars ({len(h_str)}/30)")
             issues.append(f"Headline #{idx} exceeds 30 chars ({len(h_str)}/30): '{h_str}'")
-        if re.search(r"\[[^\]]+\]", h_str):
+        if PLACEHOLDER_RE.search(h_str):
             h_issues.append("unfilled placeholder bracket")
             issues.append(f"Headline #{idx} contains unfilled placeholder brackets: '{h_str}'")
         if h_str.lower() in seen_h and h_str:
@@ -619,7 +623,7 @@ def lint_google_rsa(data: dict):
         if len(d_str) > 90:
             d_issues.append(f"exceeds 90 chars ({len(d_str)}/90)")
             issues.append(f"Description #{idx} exceeds 90 chars ({len(d_str)}/90): '{d_str}'")
-        if re.search(r"\[[^\]]+\]", d_str):
+        if PLACEHOLDER_RE.search(d_str):
             d_issues.append("unfilled placeholder bracket")
             issues.append(f"Description #{idx} contains unfilled placeholder brackets: '{d_str}'")
         if d_str.lower() in seen_d and d_str:
@@ -686,7 +690,7 @@ def score_rubric(data: dict):
             breakdown[crit] = {"rating": None, "weight": w, "points": 0.0}
             continue
         r = ratings[crit]
-        if isinstance(r, bool) or not isinstance(r, (int, float)) or r < 1 or r > 5:
+        if isinstance(r, bool) or not isinstance(r, (int, float)) or not math.isfinite(r) or r < 1 or r > 5:
             issues.append(f"Invalid rating for '{crit}': {r!r} (must be a number from 1 to 5).")
             breakdown[crit] = {"rating": r, "weight": w, "points": 0.0}
             continue
@@ -742,7 +746,7 @@ def lint_state(data: dict):
 
     def num(d, key):
         v = d.get(key, 0)
-        if isinstance(v, bool) or not isinstance(v, (int, float)):
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
             issues.append(f"'{key}' must be a number, got {v!r}.")
             return 0
         return v

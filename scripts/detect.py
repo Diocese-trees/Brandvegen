@@ -38,6 +38,7 @@ CONTRACTIONS = re.compile(r"\b\w+'(?:s|t|re|ve|ll|d|m)\b", re.IGNORECASE)
 PRONOUNS = re.compile(r"\b(i|me|my|mine|we|us|our|you|your)\b", re.IGNORECASE)
 NUMBERS = re.compile(r"\b\d[\d,.]*%?\b|\$\d")
 PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+BULLET_RE = re.compile(r"(?m)^\s*[-*•]\s+(.+)$")
 
 
 def clamp(n):
@@ -70,9 +71,9 @@ def check_burstiness(text):
     return score, f"variation {cv:.2f} across {len(lens)} sentences (want 0.55+)"
 
 
-def check_specificity(text):
+def check_specificity(text, word_list=None):
     """Numbers, names and concrete nouns. Slop is abstract."""
-    w = words(text)
+    w = words(text) if word_list is None else word_list
     if len(w) < 25:
         return 50.0, "too short to judge"
     per100 = 100 / len(w)
@@ -82,9 +83,9 @@ def check_specificity(text):
     return score, f"{hits} concrete markers, {density:.1f} per 100 words (want 4+)"
 
 
-def check_slop(text, lex):
+def check_slop(text, lex, word_list=None):
     """Stock vocabulary density against the lexicon."""
-    w = words(text)
+    w = words(text) if word_list is None else word_list
     if not w:
         return 50.0, "empty"
     hits, found = 0, []
@@ -118,9 +119,9 @@ def check_fingerprint(text):
     return score, detail
 
 
-def check_voice(text, lex):
+def check_voice(text, lex, word_list=None):
     """Contractions, person, and the shapes models default to."""
-    w = words(text)
+    w = words(text) if word_list is None else word_list
     if len(w) < 25:
         return 50.0, "too short to judge"
     per100 = 100 / len(w)
@@ -136,7 +137,7 @@ def check_voice(text, lex):
         if n:
             tells += n
             names.append(s["id"])
-    bullets = [len(b.split()) for b in re.findall(r"(?m)^\s*[-*•]\s+(.+)$", text)]
+    bullets = [len(b.split()) for b in BULLET_RE.findall(text)]
     uniform = (len(bullets) >= 3 and statistics.pstdev(bullets) < 1.6)
     score = (scale(contractions, human=3.0, machine=0.0) * 0.35
              + scale(person, human=8.0, machine=1.0) * 0.35
@@ -155,12 +156,14 @@ CHECKS = ["BURSTINESS", "SPECIFICITY", "SLOP DENSITY", "FINGERPRINT", "VOICE"]
 
 
 def run(text, lex):
-    results = {}
-    results["BURSTINESS"] = check_burstiness(text)
-    results["SPECIFICITY"] = check_specificity(text)
-    results["SLOP DENSITY"] = check_slop(text, lex)
-    results["FINGERPRINT"] = check_fingerprint(text)
-    results["VOICE"] = check_voice(text, lex)
+    word_list = words(text)
+    results = {
+        "BURSTINESS": check_burstiness(text),
+        "SPECIFICITY": check_specificity(text, word_list),
+        "SLOP DENSITY": check_slop(text, lex, word_list),
+        "FINGERPRINT": check_fingerprint(text),
+        "VOICE": check_voice(text, lex, word_list),
+    }
     scores = [results[c][0] for c in CHECKS]
     # The weakest check drags the verdict: a detector only needs one signal.
     overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4
@@ -198,16 +201,24 @@ def main():
     ap.add_argument("--lexicon", default=LEX)
     args = ap.parse_args()
 
-    lex = json.load(open(args.lexicon, encoding="utf-8"))
-    read = lambda p: sys.stdin.read() if p == "-" else open(p, encoding="utf-8").read()
+    with open(args.lexicon, encoding="utf-8") as fh:
+        lex = json.load(fh)
 
-    targets = [(args.input, read(args.input))]
+    def read_text(path):
+        if path == "-":
+            return sys.stdin.read()
+        with open(path, encoding="utf-8") as fh:
+            return fh.read()
+
+    targets = [(args.input, read_text(args.input))]
     if args.compare:
-        targets.append((args.compare, read(args.compare)))
+        targets.append((args.compare, read_text(args.compare)))
 
+    raw_runs = []
     payload = []
     for name, text in targets:
         results, overall, verdict = run(text, lex)
+        raw_runs.append((name, results, overall, verdict))
         payload.append({
             "source": name,
             "checks": {k: {"score": round(v[0], 1), "detail": v[1]} for k, v in results.items()},
@@ -219,8 +230,7 @@ def main():
         print(json.dumps(payload if args.compare else payload[0], indent=2))
         return
 
-    for (name, text), p in zip(targets, payload):
-        results, overall, verdict = run(text, lex)
+    for name, results, overall, verdict in raw_runs:
         render(results, overall, verdict, label=os.path.basename(name) if args.compare else None)
     if args.compare:
         a, b = payload

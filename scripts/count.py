@@ -253,7 +253,11 @@ def main():
     ap.add_argument("--premium", action="store_true", help="use the 25,000 Premium limit")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
+    if args.input == "-":
+        raw = sys.stdin.read()
+    else:
+        with open(args.input, encoding="utf-8") as fh:
+            raw = fh.read()
     if not raw.strip():
         print("nothing to count", file=sys.stderr)
         sys.exit(2)

@@ -79,17 +79,18 @@ def pass_invisible(text, lex):
             pattern = "[" + re.escape(chr(cp[0])) + "-" + re.escape(chr(cp[1])) + "]"
         else:
             pattern = re.escape(chr(cp))
-        n = len(re.findall(pattern, text))
+        repl = "" if entry["action"] == "delete" else " "
+        text, n = re.subn(pattern, repl, text)
         if n:
             hits.append({"name": entry["cp"] + " " + entry["name"], "count": n,
                          "action": entry["action"]})
-            text = re.sub(pattern, "" if entry["action"] == "delete" else " ", text)
     # Any remaining Cf (format) character is invisible by definition.
-    stray = [c for c in text if unicodedata.category(c) == "Cf"]
-    if stray:
-        hits.append({"name": "other invisible format chars", "count": len(stray),
+    kept = [c for c in text if unicodedata.category(c) != "Cf"]
+    removed = len(text) - len(kept)
+    if removed:
+        hits.append({"name": "other invisible format chars", "count": removed,
                      "action": "delete"})
-        text = "".join(c for c in text if unicodedata.category(c) != "Cf")
+        text = "".join(kept)
     return text, hits
 
 
@@ -240,7 +241,11 @@ def main():
     ap.add_argument("--lexicon", default=LEX, help="path to slop.json")
     args = ap.parse_args()
 
-    raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
+    if args.input == "-":
+        raw = sys.stdin.read()
+    else:
+        with open(args.input, encoding="utf-8") as fh:
+            raw = fh.read()
     lex = load_lexicon(args.lexicon)
     clean, report = humanize(raw, lex)
 
